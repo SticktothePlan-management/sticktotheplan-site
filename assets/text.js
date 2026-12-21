@@ -25,6 +25,7 @@ window.STTP_TEXT = {
     barListen: 'Listen', barBook: 'Book us',
     footer: '© 2026 Stick to the Plan · The Hague / Delft',
     // EPK
+    riderBadge: 'Rider', riderKicker: 'Technical rider', riderPageTitle: 'Plug us in', riderIntro: 'For the sound engineer: stage plot, input list and what we bring ourselves. We run our own in-ear mix, so you get clean line-level feeds.', riderQTitle: 'Questions about the rider?', riderQText: 'Mail us before the show and we will sort it out together.',
     epkBadge: 'Press kit', epkKicker: 'Electronic press kit', epkTitle: 'The paperwork',
     epkIntro: 'Everything a booker or promoter needs on one page: who we are, what we need on stage and how to reach us.',
     bio1: 'Stick to the Plan is a four-piece punk rock band from The Hague/Delft, formed in July 2024. Drawing on Rancid, Green Day and Rise Against, we make energetic, direct music with a message — from the anti-war anthem Rise Up to the surf punk of Get Stoked, from heartbreak in Crush to the existential The Paradox and The In-Between.',
@@ -68,6 +69,7 @@ window.STTP_TEXT = {
     mailCta: 'Mail ons →',
     barListen: 'Luister', barBook: 'Boek ons',
     footer: '© 2026 Stick to the Plan · Den Haag / Delft',
+    riderBadge: 'Rider', riderKicker: 'Technische rider', riderPageTitle: 'Prik ons maar in', riderIntro: 'Voor de geluidstechnicus: stageplot, inputlijst en wat we zelf meenemen. We draaien onze eigen in-ear-mix, dus jij krijgt schone lijnsignalen.', riderQTitle: 'Vragen over de rider?', riderQText: 'Mail ons voor de show, dan lossen we het samen op.',
     epkBadge: 'Persmap', epkKicker: 'Electronic press kit', epkTitle: 'Het papierwerk',
     epkIntro: 'Alles wat een boeker of programmeur nodig heeft op één pagina: wie we zijn, wat we nodig hebben op het podium en hoe je ons bereikt.',
     bio1: 'Stick to the Plan is een vierkoppige punkrockband uit Den Haag/Delft, opgericht in juli 2024. Met invloeden van Rancid, Green Day en Rise Against maken we energieke, directe muziek met een boodschap — van het anti-oorlogsanthem Rise Up tot de surfpunk van Get Stoked, van liefdesverdriet in Crush tot het existentiële The Paradox en The In-Between.',
