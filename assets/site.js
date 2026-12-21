@@ -1,0 +1,125 @@
+(function () {
+  var T = window.STTP_TEXT || {};
+  var KEY = 'sttp-lang';
+
+  function store(get, val) {
+    try { if (get) return localStorage.getItem(KEY); localStorage.setItem(KEY, val); } catch (e) { return null; }
+  }
+
+  function pickLang() {
+    var saved = store(true);
+    if (saved === 'en' || saved === 'nl') return saved;
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    return /^nl/i.test(nav) ? 'nl' : 'en';
+  }
+
+  function setLang(lang) {
+    var dict = T[lang] || T.en || {};
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = dict[el.getAttribute('data-i18n')];
+      if (v != null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      var v = dict[el.getAttribute('data-i18n-alt')];
+      if (v != null) el.setAttribute('alt', v);
+    });
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+  }
+
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      store(false, l);
+      setLang(l);
+    });
+  });
+  setLang(pickLang());
+
+  // Menu (mobile)
+  var burger = document.querySelector('.burger');
+  var menu = document.querySelector('.menu');
+  function closeMenu() {
+    if (!menu || !burger) return;
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      var open = !menu.classList.contains('open');
+      menu.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  // Smooth scroll with ease-in-out
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function scrollToId(id) {
+    var sc = document.scrollingElement || document.documentElement;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var header = document.querySelector('.top');
+    var offset = header ? header.offsetHeight + 12 : 0;
+    var to = id === 'top' ? 0 : Math.max(0, el.getBoundingClientRect().top + sc.scrollTop - offset);
+    var from = sc.scrollTop;
+    if (reduce && reduce.matches) { sc.scrollTop = to; return; }
+    var d = Math.min(1400, Math.max(500, Math.abs(to - from) * 0.6));
+    var t0 = performance.now();
+    function step(now) {
+      var p = Math.min(1, (now - t0) / d);
+      sc.scrollTop = from + (to - from) * ease(p);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href').slice(1);
+      if (!id || !document.getElementById(id)) return;
+      e.preventDefault();
+      closeMenu();
+      scrollToId(id);
+      if (history.replaceState) history.replaceState(null, '', id === 'top' ? location.pathname : '#' + id);
+    });
+  });
+
+  // Gig photo flip (mouse move or finger slide)
+  document.querySelectorAll('.flip').forEach(function (box) {
+    var imgs = box.querySelectorAll('img');
+    var dots = box.querySelectorAll('.dots button');
+    if (!imgs.length) return;
+    var cur = 0;
+    function show(i) {
+      if (i === cur && imgs[i].classList.contains('on')) return;
+      cur = i;
+      imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+      dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === i)); });
+    }
+    box.addEventListener('pointermove', function (e) {
+      var r = box.getBoundingClientRect();
+      var k = Math.floor((e.clientX - r.left) / r.width * imgs.length);
+      show(Math.max(0, Math.min(imgs.length - 1, k)));
+    });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); }); });
+    show(0);
+  });
+
+  // YouTube: load player only after a click (youtube-nocookie)
+  document.querySelectorAll('.video[data-yt]').forEach(function (v) {
+    var id = v.getAttribute('data-yt');
+    var btn = v.querySelector('button');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      f.title = btn.getAttribute('aria-label') || 'YouTube video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      v.innerHTML = '';
+      v.appendChild(f);
+    });
+  });
+})();
