@@ -2,27 +2,20 @@
   "blocks": [
     {
       "show": true,
-      "in_menu": false,
-      "menu_en": "",
-      "menu_nl": "",
-      "highlight": false,
-      "type": "pagehead",
       "id": "start",
-      "eyebrow_en": "Electronic press kit",
-      "eyebrow_nl": "Electronic press kit",
-      "title_en": "The paperwork",
-      "title_nl": "Het papierwerk",
+      "eyebrow_en": "Electronic Press Kit",
+      "eyebrow_nl": "Electronic Press Kit",
+      "title_en": "The Paperwork",
+      "title_nl": "Het Papierwerk",
       "intro_en": "Everything a booker or promoter needs on one page: who we are, what we need on stage and how to reach us.",
-      "intro_nl": "Alles wat een boeker of programmeur nodig heeft op één pagina: wie we zijn, wat we nodig hebben op het podium en hoe je ons bereikt."
+      "intro_nl": "Alles wat een boeker of programmeur nodig heeft op één pagina: wie we zijn, wat we nodig hebben op het podium en hoe je ons bereikt.",
+      "type": "pagehead"
     },
     {
       "show": true,
-      "in_menu": false,
-      "menu_en": "",
-      "menu_nl": "",
-      "highlight": false,
-      "type": "about",
       "id": "about",
+      "in_menu": false,
+      "highlight": false,
       "color": "dark",
       "shadow": "yellow",
       "lead_en": "Stick to the Plan is a four-piece punk rock band from The Hague/Delft, formed in July 2024. Drawing on Rancid, Green Day and Rise Against, we make energetic, direct music with a message — from the anti-war anthem Rise Up to the surf punk of Get Stoked, from heartbreak in Crush to the existential The Paradox and The In-Between.",
@@ -33,8 +26,8 @@
         {
           "title_en": "Line-up",
           "title_nl": "Line-up",
-          "text_en": "Michiel Krijger — lead vocals, rhythm guitar\nJörgen Verhart — lead guitar, backing vocals\nWesley Petersen — bass, backing vocals\nKimon — drums",
-          "text_nl": "Michiel Krijger — leadzang, slaggitaar\nJörgen Verhart — leadgitaar, backing vocals\nWesley Petersen — bas, backing vocals\nKimon — drums"
+          "text_en": "Michiel Krijger — lead vocals, rhythm guitar\nJörgen Verhart — lead guitar, backing vocals\nWesley Petersen — bass, backing vocals\nKimon Beerends — drums",
+          "text_nl": "Michiel Krijger — leadzang, slaggitaar\nJörgen Verhart — leadgitaar, backing vocals\nWesley Petersen — bas, backing vocals\nKimon Beerends — drums"
         },
         {
           "title_en": "Live & tech",
@@ -47,9 +40,8 @@
         {
           "title_en": "Played",
           "title_nl": "Gespeeld",
-          "text_en": "Club3voor12, Paardcafé · Poppodium Phoenix, Breda · Rock Night, Akhnaton · O'Casey's, Den Haag · Gluren bij de Buren, Delft",
-          "text_nl": "Club3voor12, Paardcafé · Poppodium Phoenix, Breda · Rock Night, Akhnaton · O'Casey's, Den Haag · Gluren bij de Buren, Delft",
-          "links": []
+          "text_en": "Club3voor12, Paardcafé Den Haag· Poppodium Phoenix, Breda · Mokum Amplified, Akhnaton Amsterdam· O'Casey's, Den Haag · Gluren bij de Buren, Delft · Bandup, Musicon Den Haag · Fat Air, Scheveningen",
+          "text_nl": "Club3voor12, Paardcafé Den Haag· Poppodium Phoenix, Breda · Mokum Amplified, Akhnaton Amsterdam· O'Casey's, Den Haag · Gluren bij de Buren, Delft · Bandup, Musicon Den Haag · Fat Air, Scheveningen"
         },
         {
           "title_en": "Downloads",
@@ -72,8 +64,6 @@
         {
           "title_en": "Spotify · YouTube",
           "title_nl": "Spotify · YouTube",
-          "text_en": "",
-          "text_nl": "",
           "links": [
             {
               "label_en": "Spotify",
@@ -87,15 +77,16 @@
             }
           ]
         }
-      ]
+      ],
+      "type": "about"
     },
     {
-      "type": "quotes",
       "show": false,
       "id": "press",
       "in_menu": false,
       "menu_en": "Press",
       "menu_nl": "Pers",
+      "highlight": false,
       "color": "cyan",
       "shadow": "yellow",
       "title_en": "Word on the street",
@@ -121,27 +112,22 @@
         }
       ],
       "note_en": "Translated from Dutch.",
-      "note_nl": ""
+      "type": "quotes"
     },
     {
       "show": true,
-      "in_menu": false,
-      "menu_en": "",
-      "menu_nl": "",
-      "highlight": false,
-      "type": "rider",
       "id": "rider",
+      "in_menu": false,
+      "highlight": false,
       "color": "dark",
-      "shadow": "yellow"
+      "shadow": "yellow",
+      "type": "rider"
     },
     {
       "show": true,
-      "in_menu": false,
-      "menu_en": "",
-      "menu_nl": "",
-      "highlight": false,
-      "type": "contact",
       "id": "contact",
+      "in_menu": false,
+      "highlight": false,
       "color": "blue",
       "shadow": "yellow",
       "title_en": "Stick us on your bill",
@@ -150,7 +136,8 @@
       "text_nl": "Shows, festivals, voorprogramma’s — neem contact op.",
       "email": "sticktotheplan.management@gmail.com",
       "button_en": "sticktotheplan.management@gmail.com",
-      "button_nl": "sticktotheplan.management@gmail.com"
+      "button_nl": "sticktotheplan.management@gmail.com",
+      "type": "contact"
     }
   ]
 }
