@@ -1,0 +1,156 @@
+{
+  "blocks": [
+    {
+      "show": true,
+      "in_menu": false,
+      "menu_en": "",
+      "menu_nl": "",
+      "highlight": false,
+      "type": "pagehead",
+      "id": "start",
+      "eyebrow_en": "Electronic press kit",
+      "eyebrow_nl": "Electronic press kit",
+      "title_en": "The paperwork",
+      "title_nl": "Het papierwerk",
+      "intro_en": "Everything a booker or promoter needs on one page: who we are, what we need on stage and how to reach us.",
+      "intro_nl": "Alles wat een boeker of programmeur nodig heeft op één pagina: wie we zijn, wat we nodig hebben op het podium en hoe je ons bereikt."
+    },
+    {
+      "show": true,
+      "in_menu": false,
+      "menu_en": "",
+      "menu_nl": "",
+      "highlight": false,
+      "type": "about",
+      "id": "about",
+      "color": "dark",
+      "shadow": "yellow",
+      "lead_en": "Stick to the Plan is a four-piece punk rock band from The Hague/Delft, formed in July 2024. Drawing on Rancid, Green Day and Rise Against, we make energetic, direct music with a message — from the anti-war anthem Rise Up to the surf punk of Get Stoked, from heartbreak in Crush to the existential The Paradox and The In-Between.",
+      "lead_nl": "Stick to the Plan is een vierkoppige punkrockband uit Den Haag/Delft, opgericht in juli 2024. Met invloeden van Rancid, Green Day en Rise Against maken we energieke, directe muziek met een boodschap — van het anti-oorlogsanthem Rise Up tot de surfpunk van Get Stoked, van liefdesverdriet in Crush tot het existentiële The Paradox en The In-Between.",
+      "text_en": "All members bring years of stage and studio experience from earlier bands. Debut single Rise Up (2025) was followed by five more singles in 2026; The In-Between is next. Featured by 3voor12 Den Haag.",
+      "text_nl": "Alle bandleden hebben jaren podium- en studio-ervaring uit eerdere bands. Na debuutsingle Rise Up (2025) volgden in 2026 nog vijf singles; The In-Between komt eraan. Uitgelicht door 3voor12 Den Haag.",
+      "boxes": [
+        {
+          "title_en": "Line-up",
+          "title_nl": "Line-up",
+          "text_en": "Michiel Krijger — lead vocals, rhythm guitar\nJörgen Verhart — lead guitar, backing vocals\nWesley Petersen — bass, backing vocals\nKimon — drums",
+          "text_nl": "Michiel Krijger — leadzang, slaggitaar\nJörgen Verhart — leadgitaar, backing vocals\nWesley Petersen — bas, backing vocals\nKimon — drums"
+        },
+        {
+          "title_en": "Live & tech",
+          "title_nl": "Live & techniek",
+          "text_en": "Sets of 30, 45 or 60 minutes\nOwn in-ear monitoring, line-level only — no amps\nChangeover 15–20 minutes",
+          "text_nl": "Sets van 30, 45 of 60 minuten\nEigen in-ear monitoring, alleen line-level — geen versterkers\nOmbouw 15–20 minuten"
+        }
+      ],
+      "columns": [
+        {
+          "title_en": "Played",
+          "title_nl": "Gespeeld",
+          "text_en": "Club3voor12, Paardcafé · Poppodium Phoenix, Breda · Rock Night, Akhnaton · O'Casey's, Den Haag · Gluren bij de Buren, Delft",
+          "text_nl": "Club3voor12, Paardcafé · Poppodium Phoenix, Breda · Rock Night, Akhnaton · O'Casey's, Den Haag · Gluren bij de Buren, Delft",
+          "links": []
+        },
+        {
+          "title_en": "Downloads",
+          "title_nl": "Downloads",
+          "text_en": "Press photos: on request",
+          "text_nl": "Persfoto’s: op aanvraag",
+          "links": [
+            {
+              "label_en": "Technical rider (pdf)",
+              "label_nl": "Technische rider (pdf)",
+              "url": "assets/sttp-technical-rider.pdf"
+            },
+            {
+              "label_en": "Logo pack (zip)",
+              "label_nl": "Logopakket (zip)",
+              "url": "assets/sttp-logo-pack.zip"
+            }
+          ]
+        },
+        {
+          "title_en": "Spotify · YouTube",
+          "title_nl": "Spotify · YouTube",
+          "text_en": "",
+          "text_nl": "",
+          "links": [
+            {
+              "label_en": "Spotify",
+              "label_nl": "Spotify",
+              "url": "https://open.spotify.com/artist/4fH2cRnUnoJHysLrXB2Mzv"
+            },
+            {
+              "label_en": "The Paradox (live)",
+              "label_nl": "The Paradox (live)",
+              "url": "https://youtu.be/Qd--g-YI9hs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quotes",
+      "show": false,
+      "id": "press",
+      "in_menu": false,
+      "menu_en": "Press",
+      "menu_nl": "Pers",
+      "color": "cyan",
+      "shadow": "yellow",
+      "title_en": "Word on the street",
+      "title_nl": "Zeggen ze over ons",
+      "items": [
+        {
+          "quote_en": "Debut-album Arctic Monkeys, with Oasis-style vocals on top… I think it’s really cool!",
+          "quote_nl": "Eerste album Arctic Monkeys, en de zang Oasis-achtig erbij… ik vind het heel vet!",
+          "source_en": "Willem van Gent, co-host ADHD FM, on Rise Up (Oct 2025)",
+          "source_nl": "Willem van Gent, co-host ADHD FM, over Rise Up (okt 2025)"
+        },
+        {
+          "quote_en": "If you start with this as your first single, it can only get better!",
+          "quote_nl": "Als je hiermee begint als eerste single, dan kan het alleen maar beter worden!",
+          "source_en": "Willem van Gent, co-host ADHD FM, on Rise Up (Oct 2025)",
+          "source_nl": "Willem van Gent, co-host ADHD FM, over Rise Up (okt 2025)"
+        },
+        {
+          "quote_en": "If I walked across the Grote Markt and heard this coming out of a café, I’d go in to see who was playing.",
+          "quote_nl": "Als ik de Grote Markt op zou lopen en ik zou dit horen uit een café, zou ik toch even naar binnen lopen om te kijken wie daar staan.",
+          "source_en": "Guest on ADHD FM, on Rise Up (Oct 2025)",
+          "source_nl": "Gast bij ADHD FM, over Rise Up (okt 2025)"
+        }
+      ],
+      "note_en": "Translated from Dutch.",
+      "note_nl": ""
+    },
+    {
+      "show": true,
+      "in_menu": false,
+      "menu_en": "",
+      "menu_nl": "",
+      "highlight": false,
+      "type": "rider",
+      "id": "rider",
+      "color": "dark",
+      "shadow": "yellow"
+    },
+    {
+      "show": true,
+      "in_menu": false,
+      "menu_en": "",
+      "menu_nl": "",
+      "highlight": false,
+      "type": "contact",
+      "id": "contact",
+      "color": "blue",
+      "shadow": "yellow",
+      "title_en": "Stick us on your bill",
+      "title_nl": "Zet ons op je affiche",
+      "text_en": "Shows, festivals, support slots — get in touch.",
+      "text_nl": "Shows, festivals, voorprogramma’s — neem contact op.",
+      "email": "sticktotheplan.management@gmail.com",
+      "button_en": "sticktotheplan.management@gmail.com",
+      "button_nl": "sticktotheplan.management@gmail.com"
+    }
+  ]
+}

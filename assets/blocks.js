@@ -2,6 +2,9 @@
    The content is edited in Pages CMS (see .pages.yml); this file only turns it into HTML. */
 (function () {
   var data = null;
+  var root = document.getElementById('blocks');
+  var BASE = (root && root.getAttribute('data-base')) || '';
+  var SRC = (root && root.getAttribute('data-src')) || 'content/home.json';
   var NOTE = { en: 'Photos coming soon', nl: 'Foto’s volgen' };
   var PHOTO = { en: 'Photo', nl: 'Foto' };
   var PLAY = { en: 'Play', nl: 'Speel af' };
@@ -22,10 +25,15 @@
   }
   function safeUrl(u) {
     u = String(u || '').trim();
-    if (/^(https?:|mailto:|#|assets\/|\/)/i.test(u)) return u;
+    if (/^assets\//i.test(u)) return BASE + u;
+    if (/^(https?:|mailto:|#|\/)/i.test(u)) return u;
     return '';
   }
-  function img(u) { u = String(u || '').trim(); return /^(https?:|assets\/|\/)/i.test(u) ? u : ''; }
+  function img(u) {
+    u = String(u || '').trim();
+    if (/^assets\//i.test(u)) return BASE + u;
+    return /^(https?:|\/)/i.test(u) ? u : '';
+  }
   function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); }
   function cls(b) {
     var c = { yellow: 'c-yellow', cyan: 'c-cyan', blue: 'c-blue', dark: 'c-dark' }[b.color] || 'c-dark';
@@ -47,7 +55,7 @@
         return '<a href="' + esc(safeUrl(x.url)) + '">' + esc(x.name) + '</a>';
       }).join('');
       return '<section class="hero" id="' + id + '"><div class="inner">' +
-        '<h1 style="margin:0"><img class="biglogo" src="assets/img/logo.png" alt="Stick to the Plan" width="1179" height="408"></h1>' +
+        '<h1 style="margin:0"><img class="biglogo" src="' + BASE + 'assets/img/logo.png" alt="Stick to the Plan" width="1179" height="408"></h1>' +
         (t(b, 'tagline', lang) ? '<p class="tagline">' + esc(t(b, 'tagline', lang)) + '</p>' : '') +
         (t(b, 'intro', lang) ? '<p class="intro">' + para(t(b, 'intro', lang)) + '</p>' : '') +
         (btns ? '<div class="ctas">' + btns + '</div>' : '') +
@@ -121,6 +129,43 @@
         (u && t(b, 'button', lang) ? '<p><a class="btn btn-k" href="' + esc(u) + '">' + esc(t(b, 'button', lang)) + '</a></p>' : '') + '</div>' +
         (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : '') + '</section>';
     },
+    pagehead: function (b, lang, id) {
+      return '<div class="epk-head" id="' + id + '">' +
+        (t(b, 'eyebrow', lang) ? '<p class="eyebrow">' + esc(t(b, 'eyebrow', lang)) + '</p>' : '') +
+        '<h1>' + accent(t(b, 'title', lang)) + '</h1>' +
+        (t(b, 'intro', lang) ? '<p class="intro" style="margin-top:12px">' + para(t(b, 'intro', lang)) + '</p>' : '') + '</div>';
+    },
+    about: function (b, lang, id) {
+      var boxes = (b.boxes || []).map(function (x) {
+        return '<div class="box"><h3>' + esc(t(x, 'title', lang)) + '</h3><p>' + esc(t(x, 'text', lang)) + '</p></div>';
+      }).join('');
+      var cols = (b.columns || []).map(function (x) {
+        var links = (x.links || []).map(function (l) {
+          var u = safeUrl(l.url); return u ? '<a href="' + esc(u) + '">' + esc(t(l, 'label', lang)) + '</a>' : '';
+        }).filter(Boolean).join('<br>');
+        var txt = t(x, 'text', lang);
+        return '<div><h3>' + esc(t(x, 'title', lang)) + '</h3><p>' + links + (links && txt ? '<br>' : '') + para(txt) + '</p></div>';
+      }).join('');
+      return '<section class="' + cls(b) + ' about" id="' + id + '">' + head(b, lang) + '<div class="cols"><div class="main">' +
+        (t(b, 'lead', lang) ? '<p class="lead">' + para(t(b, 'lead', lang)) + '</p>' : '') +
+        (t(b, 'text', lang) ? '<p class="sublead">' + para(t(b, 'text', lang)) + '</p>' : '') + '</div>' +
+        (boxes ? '<div class="side">' + boxes + '</div>' : '') + '</div>' + (cols ? '<div class="grid3">' + cols + '</div>' : '') + '</section>';
+    },
+    rider: function (b, lang, id) {
+      var r = data.rider; if (!r) return '';
+      var pdf = safeUrl(r.pdf_url), plot = img(r.stage_image);
+      var rows = (r.channels || []).map(function (c) {
+        return '<tr><td>' + esc(c.ch) + '</td><td>' + esc(t(c, 'source', lang)) + '</td><td>' + esc(t(c, 'conn', lang)) + '</td></tr>';
+      }).join('');
+      return '<section class="' + cls(b) + '" id="' + id + '">' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px"><h2 style="margin:0">' + accent(t(r, 'title', lang)) + '</h2>' +
+        (pdf ? '<a class="btn btn-y" href="' + esc(pdf) + '">' + esc(t(r, 'pdf', lang)) + '</a>' : '') + '</div>' +
+        '<div class="cols"><figure class="main" style="margin:0"><h3 class="sub">' + esc(t(r, 'stage_title', lang)) + '</h3>' +
+        (plot ? '<img class="plot" src="' + esc(plot) + '" width="1250" height="796" alt="' + esc(t(r, 'stage_alt', lang)) + '">' : '') +
+        '<figcaption class="notes">' + esc(t(r, 'caption', lang)) + '</figcaption></figure>' +
+        '<div class="side"><h3 class="sub">' + esc(t(r, 'inputs_title', lang)) + '</h3><div style="overflow-x:auto"><table><thead><tr><th>Ch</th><th>' + esc(t(r, 'col_source', lang)) + '</th><th>' + esc(t(r, 'col_conn', lang)) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="notes">' + esc(t(r, 'notes', lang)) + '</p></div></div></section>';
+    },
     contact: function (b, lang, id) {
       var mail = String(b.email || '').trim();
       return '<section class="' + cls(b) + ' contact" id="' + id + '"><div>' + head(b, lang) +
@@ -150,8 +195,13 @@
   }
 
   window.STTP_render = render;
-  fetch('content/home.json', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  function load(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  load(SRC)
+    .then(function (d) {
+      var needs = (d.blocks || []).some(function (b) { return (b.type || b._block) === 'rider' && b.show !== false; });
+      if (needs && !d.rider) return load(BASE + 'content/rider.json').then(function (r) { d.rider = r.rider; return d; });
+      return d;
+    })
     .then(function (d) {
       data = d;
       render(document.documentElement.lang === 'nl' ? 'nl' : 'en');

@@ -1,8 +1,8 @@
 # Beheer van de site via Pages CMS (app.pagescms.org).
 # Bepaalt welke velden je in de beheeromgeving ziet. Niet nodig om aan te passen.
 media:
-  input: assets/img
-  output: assets/img
+  input: assets
+  output: assets
 content:
 - name: home
   label: Startpagina
@@ -526,6 +526,671 @@ content:
         default: yellow
       - *id003
       - *id004
+      - name: text_en
+        label: Tekst (EN)
+        type: string
+      - name: text_nl
+        label: Tekst (NL)
+        type: string
+      - name: email
+        label: E-mailadres
+        type: string
+      - name: button_en
+        label: Knoptekst (EN)
+        type: string
+      - name: button_nl
+        label: Knoptekst (NL)
+        type: string
+- name: epk
+  label: EPK (persmap)
+  type: file
+  path: content/epk.json
+  fields:
+  - name: blocks
+    label: Blokken (sleep om de volgorde te wijzigen)
+    type: block
+    list: true
+    blockKey: type
+    blocks:
+    - name: pagehead
+      label: Paginakop
+      fields:
+      - &id005
+        name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - &id006
+        name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: eyebrow_en
+        label: Klein kopje erboven (EN)
+        type: string
+      - name: eyebrow_nl
+        label: Klein kopje erboven (NL)
+        type: string
+      - name: title_en
+        label: Titel (EN)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: title_nl
+        label: Titel (NL)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: intro_en
+        label: Intro (EN)
+        type: text
+      - name: intro_nl
+        label: Intro (NL)
+        type: text
+    - name: about
+      label: Bio met info-kaders en kolommen
+      fields:
+      - *id005
+      - *id006
+      - &id009
+        name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - &id010
+        name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - &id011
+        name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - &id012
+        name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - &id013
+        name: color
+        label: Kleur blok
+        type: select
+        options: &id007
+          values:
+          - value: dark
+            label: Zwart
+          - value: yellow
+            label: Geel
+          - value: cyan
+            label: Cyaan
+          - value: blue
+            label: Blauw
+        default: dark
+      - &id014
+        name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: &id008
+          values:
+          - value: yellow
+            label: Geel
+          - value: cyan
+            label: Cyaan
+          - value: blue
+            label: Blauw
+          - value: none
+            label: Geen
+        default: yellow
+      - name: title_en
+        label: Kop (optioneel) (EN)
+        type: string
+      - name: title_nl
+        label: Kop (optioneel) (NL)
+        type: string
+      - name: lead_en
+        label: Bio (groot) (EN)
+        type: text
+      - name: lead_nl
+        label: Bio (groot) (NL)
+        type: text
+      - name: text_en
+        label: Bio (vervolg, klein) (EN)
+        type: text
+      - name: text_nl
+        label: Bio (vervolg, klein) (NL)
+        type: text
+      - name: boxes
+        label: Kaders rechts (bv. line-up, live & techniek)
+        type: object
+        list: true
+        fields:
+        - name: title_en
+          label: Kop (EN)
+          type: string
+        - name: title_nl
+          label: Kop (NL)
+          type: string
+        - name: text_en
+          label: Tekst (elke regel een nieuwe regel) (EN)
+          type: text
+        - name: text_nl
+          label: Tekst (elke regel een nieuwe regel) (NL)
+          type: text
+      - name: columns
+        label: Kolommen onderaan (bv. gespeeld, downloads, links)
+        type: object
+        list: true
+        fields:
+        - name: title_en
+          label: Kop (EN)
+          type: string
+        - name: title_nl
+          label: Kop (NL)
+          type: string
+        - name: text_en
+          label: Tekst (EN)
+          type: text
+        - name: text_nl
+          label: Tekst (NL)
+          type: text
+        - name: links
+          label: Links
+          type: object
+          list: true
+          fields:
+          - name: label_en
+            label: Linktekst (EN)
+            type: string
+          - name: label_nl
+            label: Linktekst (NL)
+            type: string
+          - name: url
+            label: Link
+            type: string
+            description: Webadres, of een bestand in de site zoals assets/sttp-technical-rider.pdf
+    - name: quotes
+      label: Quotes
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id007
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id008
+        default: yellow
+      - &id015
+        name: title_en
+        label: Kop (EN)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - &id016
+        name: title_nl
+        label: Kop (NL)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: items
+        label: Quotes
+        type: object
+        list: true
+        fields:
+        - name: quote_en
+          label: Quote (EN)
+          type: text
+        - name: quote_nl
+          label: Quote (NL)
+          type: text
+        - name: source_en
+          label: Bron (EN)
+          type: string
+        - name: source_nl
+          label: Bron (NL)
+          type: string
+      - name: note_en
+        label: Voetnoot (EN)
+        type: string
+      - name: note_nl
+        label: Voetnoot (NL)
+        type: string
+    - name: rider
+      label: Technische rider (inhoud staat onder Rider)
+      fields:
+      - *id005
+      - *id006
+      - *id009
+      - *id010
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+    - name: text
+      label: Tekstblok
+      fields:
+      - *id005
+      - *id006
+      - *id009
+      - *id010
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      - *id015
+      - *id016
+      - name: body_en
+        label: Tekst (EN)
+        type: text
+      - name: body_nl
+        label: Tekst (NL)
+        type: text
+      - name: image
+        label: Afbeelding (optioneel)
+        type: image
+      - name: button_en
+        label: Knoptekst (optioneel) (EN)
+        type: string
+      - name: button_nl
+        label: Knoptekst (optioneel) (NL)
+        type: string
+      - name: button_url
+        label: Knoplink
+        type: string
+    - name: videos
+      label: Video's (YouTube)
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id007
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id008
+        default: yellow
+      - *id015
+      - *id016
+      - name: items
+        label: Video's
+        type: object
+        list: true
+        fields:
+        - name: youtube
+          label: YouTube-link of -code
+          type: string
+        - name: title
+          label: Titel
+          type: string
+        - name: caption_en
+          label: Onderschrift (EN)
+          type: string
+        - name: caption_nl
+          label: Onderschrift (NL)
+          type: string
+      - name: note_en
+        label: Voetnoot (EN)
+        type: string
+      - name: note_nl
+        label: Voetnoot (NL)
+        type: string
+    - name: contact
+      label: Contact
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id007
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id008
+        default: yellow
+      - *id015
+      - *id016
+      - name: text_en
+        label: Tekst (EN)
+        type: string
+      - name: text_nl
+        label: Tekst (NL)
+        type: string
+      - name: email
+        label: E-mailadres
+        type: string
+      - name: button_en
+        label: Knoptekst (EN)
+        type: string
+      - name: button_nl
+        label: Knoptekst (NL)
+        type: string
+- name: rider
+  label: Rider
+  type: file
+  path: content/rider.json
+  fields:
+  - name: rider
+    label: Inhoud technische rider (geldt voor EPK én riderpagina)
+    type: object
+    fields:
+    - name: title_en
+      label: Kop (EN)
+      type: string
+    - name: title_nl
+      label: Kop (NL)
+      type: string
+    - name: pdf_url
+      label: Rider-pdf
+      type: file
+      description: Upload een nieuwe pdf om de oude te vervangen.
+    - name: pdf_en
+      label: Knoptekst pdf (EN)
+      type: string
+    - name: pdf_nl
+      label: Knoptekst pdf (NL)
+      type: string
+    - name: stage_title_en
+      label: Kop stageplot (EN)
+      type: string
+    - name: stage_title_nl
+      label: Kop stageplot (NL)
+      type: string
+    - name: stage_image
+      label: Stageplot
+      type: image
+    - name: stage_alt_en
+      label: Beschrijving stageplot (voor schermlezers) (EN)
+      type: string
+    - name: stage_alt_nl
+      label: Beschrijving stageplot (voor schermlezers) (NL)
+      type: string
+    - name: caption_en
+      label: Onderschrift stageplot (EN)
+      type: text
+    - name: caption_nl
+      label: Onderschrift stageplot (NL)
+      type: text
+    - name: inputs_title_en
+      label: Kop inputlijst (EN)
+      type: string
+    - name: inputs_title_nl
+      label: Kop inputlijst (NL)
+      type: string
+    - name: col_source_en
+      label: Kolomkop bron (EN)
+      type: string
+    - name: col_source_nl
+      label: Kolomkop bron (NL)
+      type: string
+    - name: col_conn_en
+      label: Kolomkop aansluiting (EN)
+      type: string
+    - name: col_conn_nl
+      label: Kolomkop aansluiting (NL)
+      type: string
+    - name: channels
+      label: Kanalen
+      type: object
+      list: true
+      fields:
+      - name: ch
+        label: Kanaal
+        type: string
+      - name: source_en
+        label: Bron (EN)
+        type: string
+      - name: source_nl
+        label: Bron (NL)
+        type: string
+      - name: conn_en
+        label: Aansluiting (EN)
+        type: string
+      - name: conn_nl
+        label: Aansluiting (NL)
+        type: string
+    - name: notes_en
+      label: Aandachtspunten (elke regel een punt) (EN)
+      type: text
+    - name: notes_nl
+      label: Aandachtspunten (elke regel een punt) (NL)
+      type: text
+  - name: blocks
+    label: Blokken (sleep om de volgorde te wijzigen)
+    type: block
+    list: true
+    blockKey: type
+    blocks:
+    - name: pagehead
+      label: Paginakop
+      fields:
+      - &id017
+        name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - &id018
+        name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: eyebrow_en
+        label: Klein kopje erboven (EN)
+        type: string
+      - name: eyebrow_nl
+        label: Klein kopje erboven (NL)
+        type: string
+      - name: title_en
+        label: Titel (EN)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: title_nl
+        label: Titel (NL)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: intro_en
+        label: Intro (EN)
+        type: text
+      - name: intro_nl
+        label: Intro (NL)
+        type: text
+    - name: rider
+      label: Technische rider (inhoud staat onder Rider)
+      fields:
+      - *id017
+      - *id018
+      - &id019
+        name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - &id020
+        name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - &id021
+        name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - &id022
+        name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - &id023
+        name: color
+        label: Kleur blok
+        type: select
+        options: &id025
+          values:
+          - value: dark
+            label: Zwart
+          - value: yellow
+            label: Geel
+          - value: cyan
+            label: Cyaan
+          - value: blue
+            label: Blauw
+        default: dark
+      - &id024
+        name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: &id026
+          values:
+          - value: yellow
+            label: Geel
+          - value: cyan
+            label: Cyaan
+          - value: blue
+            label: Blauw
+          - value: none
+            label: Geen
+        default: yellow
+    - name: text
+      label: Tekstblok
+      fields:
+      - *id017
+      - *id018
+      - *id019
+      - *id020
+      - *id021
+      - *id022
+      - *id023
+      - *id024
+      - &id027
+        name: title_en
+        label: Kop (EN)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - &id028
+        name: title_nl
+        label: Kop (NL)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: body_en
+        label: Tekst (EN)
+        type: text
+      - name: body_nl
+        label: Tekst (NL)
+        type: text
+      - name: image
+        label: Afbeelding (optioneel)
+        type: image
+      - name: button_en
+        label: Knoptekst (optioneel) (EN)
+        type: string
+      - name: button_nl
+        label: Knoptekst (optioneel) (NL)
+        type: string
+      - name: button_url
+        label: Knoplink
+        type: string
+    - name: contact
+      label: Contact
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id025
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id026
+        default: yellow
+      - *id027
+      - *id028
       - name: text_en
         label: Tekst (EN)
         type: string

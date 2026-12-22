@@ -1,0 +1,128 @@
+{
+  "rider": {
+    "title_en": "Technical rider",
+    "title_nl": "Technische rider",
+    "pdf_url": "assets/sttp-technical-rider.pdf",
+    "pdf_en": "Rider (pdf)",
+    "pdf_nl": "Rider (pdf)",
+    "stage_title_en": "Stage plot",
+    "stage_title_nl": "Stageplot",
+    "stage_image": "assets/img/stageplot.webp",
+    "stage_alt_en": "Stage plot: drums at the back, three front positions with vocal mic, DI and 220V each, in-ear rack on the side",
+    "stage_alt_nl": "Stageplot: drums achterin, drie posities voorop met elk zangmicrofoon, DI en 220V, in-ear-rack aan de zijkant",
+    "caption_en": "Front of stage at the bottom. Seen from the audience, left to right: Jörgen, Michiel, Wesley; Kimon on drums.",
+    "caption_nl": "Voorkant podium onderaan. Vanuit de zaal gezien, van links naar rechts: Jörgen, Michiel, Wesley; Kimon op drums.",
+    "inputs_title_en": "Input list",
+    "inputs_title_nl": "Inputlijst",
+    "col_source_en": "Source",
+    "col_source_nl": "Bron",
+    "col_conn_en": "Connection",
+    "col_conn_nl": "Aansluiting",
+    "channels": [
+      {
+        "ch": "1",
+        "source_en": "Vocal 1 · Jörgen",
+        "source_nl": "Zang 1 · Jörgen",
+        "conn_en": "Mic (XLR) → splitter",
+        "conn_nl": "Mic (XLR) → splitter"
+      },
+      {
+        "ch": "2",
+        "source_en": "Vocal 2 · Michiel",
+        "source_nl": "Zang 2 · Michiel",
+        "conn_en": "Mic (XLR) → splitter",
+        "conn_nl": "Mic (XLR) → splitter"
+      },
+      {
+        "ch": "3",
+        "source_en": "Vocal 3 · Wesley",
+        "source_nl": "Zang 3 · Wesley",
+        "conn_en": "Mic (XLR) → splitter",
+        "conn_nl": "Mic (XLR) → splitter"
+      },
+      {
+        "ch": "4",
+        "source_en": "Vocal 4 · Kimon (drums)",
+        "source_nl": "Zang 4 · Kimon (drums)",
+        "conn_en": "Mic (XLR) → splitter",
+        "conn_nl": "Mic (XLR) → splitter"
+      },
+      {
+        "ch": "5",
+        "source_en": "Lead guitar · Jörgen",
+        "source_nl": "Leadgitaar · Jörgen",
+        "conn_en": "Amp modeler → DI",
+        "conn_nl": "Amp modeler → DI"
+      },
+      {
+        "ch": "6",
+        "source_en": "Rhythm guitar · Michiel",
+        "source_nl": "Slaggitaar · Michiel",
+        "conn_en": "Amp modeler → DI",
+        "conn_nl": "Amp modeler → DI"
+      },
+      {
+        "ch": "7",
+        "source_en": "Bass · Wesley",
+        "source_nl": "Bas · Wesley",
+        "conn_en": "Amp modeler → DI",
+        "conn_nl": "Amp modeler → DI"
+      },
+      {
+        "ch": "8+",
+        "source_en": "Drums",
+        "source_nl": "Drums",
+        "conn_en": "Venue mics (we bring no drum mics)",
+        "conn_nl": "Microfoons van de zaal (wij hebben geen drummicrofoons)"
+      }
+    ],
+    "notes_en": "• All 4 vocal mics go into our own splitter: one feed to FOH, one to our in-ear mixer.\n• Guitars and bass use amp modelers with two outputs: one DI to FOH, one to our in-ear mixer. No amps on stage.\n• We bring our own wireless in-ears (4), digital mixer and laptop; we mix our own monitors during soundcheck.\n• Drums: we use the house kit; our drummer brings his own snare, cymbals and kick pedal (double pedal possible).\n• Power: 220V at each front position and at the in-ear rack.\n• Changeover 15–20 minutes.",
+    "notes_nl": "• Alle 4 zangmicrofoons gaan in onze eigen splitter: één signaal naar FOH, één naar onze in-earmixer.\n• Gitaren en bas spelen via amp-modelers met twee uitgangen: één DI naar FOH, één naar onze in-earmixer. Geen versterkers op het podium.\n• We nemen eigen draadloze in-ears (4), digitale mixer en laptop mee; de monitormix doen we zelf tijdens de soundcheck.\n• Drums: we gebruiken het drumstel van de zaal; onze drummer neemt eigen snare, bekkens en kickpedaal mee (eventueel dubbele basdrumpedaal).\n• Stroom: 220V bij elke positie voorop en bij het in-ear-rack.\n• Ombouw 15–20 minuten."
+  },
+  "blocks": [
+    {
+      "show": true,
+      "in_menu": false,
+      "menu_en": "",
+      "menu_nl": "",
+      "highlight": false,
+      "type": "pagehead",
+      "id": "start",
+      "eyebrow_en": "Technical rider",
+      "eyebrow_nl": "Technische rider",
+      "title_en": "Plug us in",
+      "title_nl": "Prik ons maar in",
+      "intro_en": "For the sound engineer: stage plot, input list and what we bring ourselves. We run our own in-ear mix, so you get clean line-level feeds.",
+      "intro_nl": "Voor de geluidstechnicus: stageplot, inputlijst en wat we zelf meenemen. We draaien onze eigen in-ear-mix, dus jij krijgt schone lijnsignalen."
+    },
+    {
+      "show": true,
+      "in_menu": false,
+      "menu_en": "",
+      "menu_nl": "",
+      "highlight": false,
+      "type": "rider",
+      "id": "rider",
+      "color": "dark",
+      "shadow": "yellow"
+    },
+    {
+      "show": true,
+      "in_menu": false,
+      "menu_en": "",
+      "menu_nl": "",
+      "highlight": false,
+      "type": "contact",
+      "id": "contact",
+      "color": "blue",
+      "shadow": "yellow",
+      "title_en": "Questions about the rider?",
+      "title_nl": "Vragen over de rider?",
+      "text_en": "Mail us before the show and we will sort it out together.",
+      "text_nl": "Mail ons voor de show, dan lossen we het samen op.",
+      "email": "sticktotheplan.management@gmail.com",
+      "button_en": "sticktotheplan.management@gmail.com",
+      "button_nl": "sticktotheplan.management@gmail.com"
+    }
+  ]
+}

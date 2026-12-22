@@ -118,6 +118,9 @@ main{position:relative;z-index:1;padding:0 24px 40px}
 .textblk .tx{flex:1 1 380px;min-width:0}
 .textblk>img{flex:1 1 300px;min-width:0;max-width:100%;height:auto;border:3px solid currentColor}
 .merch .lead{margin:0 0 24px}
+.sublead{margin:16px 0 0;color:var(--muted)}
+.blk:not(.c-dark) .sublead,.blk:not(.c-dark) .grid3 p,.blk:not(.c-dark) .notes{color:inherit;opacity:.85}
+.about h2{margin-bottom:20px}
 footer{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:24px;background:var(--ink);border:3px solid #1F1F1F;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#9A9A9A;font-size:14px}
 .bar{display:none}
 

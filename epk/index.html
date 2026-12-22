@@ -26,63 +26,11 @@
 </nav>
 </header>
 <main id="content">
-<div class="epk-head">
-<p class="eyebrow" data-i18n="epkKicker">Electronic press kit</p>
-<h1 data-i18n="epkTitle">The paperwork</h1>
-<p class="intro" style="margin-top:12px" data-i18n="epkIntro"></p>
-</div>
-
-<section class="blk dark">
-<div class="cols">
-<div class="main"><p class="lead" data-i18n="bio1"></p><p style="margin:0;color:var(--muted)" data-i18n="bio2"></p></div>
-<div class="side">
-<div class="box"><h3 data-i18n="lineupTitle">Line-up</h3><p data-i18n="lineup"></p></div>
-<div class="box"><h3 data-i18n="techTitle">Live &amp; tech</h3><p data-i18n="tech"></p></div>
-</div>
-</div>
-<div class="grid3">
-<div><h3 data-i18n="played">Played</h3><p>Club3voor12, Paardcafé · Poppodium Phoenix, Breda · Rock Night, Akhnaton · O'Casey's, Den Haag · Gluren bij de Buren, Delft</p></div>
-<div><h3 data-i18n="downloads">Downloads</h3><p><a href="../assets/sttp-technical-rider.pdf" data-i18n="dlRider">Technical rider (pdf)</a><br><a href="../assets/sttp-logo-pack.zip" data-i18n="dlLogo">Logo pack (zip)</a><br><span data-i18n="dlPhotos">Press photos: on request</span></p></div>
-<div><h3>Spotify · YouTube</h3><p><a href="https://open.spotify.com/artist/4fH2cRnUnoJHysLrXB2Mzv">Spotify</a><br><a href="https://youtu.be/Qd--g-YI9hs">The Paradox (live)</a></p></div>
-</div>
-</section>
-
-<section class="blk press" aria-labelledby="press-t">
-<p class="kicker" id="press-t" data-i18n="pressTitle">Word on the street</p>
-<div class="quotes">
-<figure><blockquote data-i18n="q1"></blockquote><figcaption data-i18n="q1src"></figcaption></figure>
-<figure><blockquote data-i18n="q2"></blockquote><figcaption data-i18n="q1src"></figcaption></figure>
-<figure><blockquote data-i18n="q3"></blockquote><figcaption data-i18n="q3src"></figcaption></figure>
-</div>
-<p class="note" data-i18n="pressNote"></p>
-</section>
-
-<section class="blk dark" id="rider">
-<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px">
-<h2 style="margin:0" data-i18n="riderTitle">Technical rider</h2>
-<a class="btn btn-y" href="../assets/sttp-technical-rider.pdf" data-i18n="riderPdf">Rider (pdf)</a>
-</div>
-<div class="cols">
-<figure class="main" style="margin:0">
-<h3 class="sub" data-i18n="riderStage">Stage plot</h3>
-<img class="plot" src="../assets/img/stageplot.webp" width="1250" height="796" alt="Stage plot" data-i18n-alt="plotAlt" loading="lazy">
-<figcaption class="notes" data-i18n="riderCaption"></figcaption>
-</figure>
-<div class="side">
-<h3 class="sub" data-i18n="riderInputs">Input list</h3>
-<div style="overflow-x:auto"><table><thead><tr><th>Ch</th><th data-i18n="riderSource">Source</th><th data-i18n="riderConn">Connection</th></tr></thead><tbody><tr><td>1</td><td>Vocal 1 · Jörgen</td><td>Mic (XLR) → splitter</td></tr><tr><td>2</td><td>Vocal 2 · Michiel</td><td>Mic (XLR) → splitter</td></tr><tr><td>3</td><td>Vocal 3 · Wesley</td><td>Mic (XLR) → splitter</td></tr><tr><td>4</td><td>Vocal 4 · Kimon (drums)</td><td>Mic (XLR) → splitter</td></tr><tr><td>5</td><td>Lead guitar · Jörgen</td><td>Amp modeler → DI</td></tr><tr><td>6</td><td>Rhythm guitar · Michiel</td><td>Amp modeler → DI</td></tr><tr><td>7</td><td>Bass · Wesley</td><td>Amp modeler → DI</td></tr><tr><td>8+</td><td>Drums</td><td data-i18n="riderDrumsRow"></td></tr></tbody></table></div>
-<p class="notes" data-i18n="riderNotes"></p>
-</div>
-</div>
-</section>
-
-<section class="blk contact" id="contact">
-<div><h2 data-i18n="bookTitle">Stick us on your bill</h2><p data-i18n="bookText"></p></div>
-<a class="mail" href="mailto:sticktotheplan.management@gmail.com">sticktotheplan.management@gmail.com</a>
-</section>
+<div id="blocks" data-src="../content/epk.json" data-base="../"><noscript><p class="lead" style="padding:48px 0">Stick to the Plan — <a href="mailto:sticktotheplan.management@gmail.com">sticktotheplan.management@gmail.com</a> · <a href="../assets/sttp-technical-rider.pdf">Technical rider (pdf)</a></p></noscript></div>
 </main>
 <footer><span data-i18n="footer">© 2026 Stick to the Plan</span><a href="../">www.sticktotheplan.band</a></footer>
 <script src="../assets/text.js"></script>
+<script src="../assets/blocks.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>
