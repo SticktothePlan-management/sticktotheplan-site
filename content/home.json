@@ -1,0 +1,268 @@
+{
+  "blocks": [
+    {
+      "type": "hero",
+      "show": true,
+      "id": "top",
+      "in_menu": true,
+      "menu_en": "Start",
+      "menu_nl": "Start",
+      "tagline_en": "Pop punk rock from The Hague & Delft",
+      "tagline_nl": "Poppunkrock uit Den Haag & Delft",
+      "intro_en": "Fast songs with a message. Protest anthems, surf punk, heartbreak and existential doubt — played loud, sung louder.",
+      "intro_nl": "Snelle songs met een boodschap. Protestanthems, surfpunk, liefdesverdriet en existentiële twijfel — hard gespeeld, nog harder gezongen.",
+      "buttons": [
+        {
+          "label_en": "Listen on Spotify",
+          "label_nl": "Luister op Spotify",
+          "url": "https://open.spotify.com/artist/4fH2cRnUnoJHysLrXB2Mzv",
+          "style": "yellow"
+        },
+        {
+          "label_en": "Book the band",
+          "label_nl": "Boek de band",
+          "url": "#contact",
+          "style": "black"
+        }
+      ],
+      "socials": [
+        {
+          "name": "Spotify",
+          "url": "https://open.spotify.com/artist/4fH2cRnUnoJHysLrXB2Mzv",
+          "show": true
+        },
+        {
+          "name": "Instagram",
+          "url": "https://www.instagram.com/sticktotheplan.band/",
+          "show": true
+        },
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/@sticktotheplanband",
+          "show": true
+        },
+        {
+          "name": "Facebook",
+          "url": "https://www.facebook.com/profile.php?id=61580955263850",
+          "show": true
+        },
+        {
+          "name": "TikTok",
+          "url": "https://www.tiktok.com/@sticktotheplan.band",
+          "show": true
+        },
+        {
+          "name": "Apple Music",
+          "url": "https://music.apple.com/nl/artist/stick-to-the-plan/1748736860",
+          "show": true
+        },
+        {
+          "name": "SoundCloud",
+          "url": "https://on.soundcloud.com/rOHSRObpGeDCOyZh3i",
+          "show": false
+        }
+      ]
+    },
+    {
+      "type": "quotes",
+      "show": false,
+      "id": "press",
+      "in_menu": false,
+      "menu_en": "Press",
+      "menu_nl": "Pers",
+      "color": "cyan",
+      "shadow": "yellow",
+      "title_en": "Word on the street",
+      "title_nl": "Zeggen ze over ons",
+      "items": [
+        {
+          "quote_en": "Debut-album Arctic Monkeys, with Oasis-style vocals on top… I think it’s really cool!",
+          "quote_nl": "Eerste album Arctic Monkeys, en de zang Oasis-achtig erbij… ik vind het heel vet!",
+          "source_en": "Willem van Gent, co-host ADHD FM, on Rise Up (Oct 2025)",
+          "source_nl": "Willem van Gent, co-host ADHD FM, over Rise Up (okt 2025)"
+        },
+        {
+          "quote_en": "If you start with this as your first single, it can only get better!",
+          "quote_nl": "Als je hiermee begint als eerste single, dan kan het alleen maar beter worden!",
+          "source_en": "Willem van Gent, co-host ADHD FM, on Rise Up (Oct 2025)",
+          "source_nl": "Willem van Gent, co-host ADHD FM, over Rise Up (okt 2025)"
+        },
+        {
+          "quote_en": "If I walked across the Grote Markt and heard this coming out of a café, I’d go in to see who was playing.",
+          "quote_nl": "Als ik de Grote Markt op zou lopen en ik zou dit horen uit een café, zou ik toch even naar binnen lopen om te kijken wie daar staan.",
+          "source_en": "Guest on ADHD FM, on Rise Up (Oct 2025)",
+          "source_nl": "Gast bij ADHD FM, over Rise Up (okt 2025)"
+        }
+      ],
+      "note_en": "Translated from Dutch.",
+      "note_nl": ""
+    },
+    {
+      "type": "music",
+      "show": true,
+      "id": "music",
+      "in_menu": true,
+      "menu_en": "Music",
+      "menu_nl": "Muziek",
+      "color": "yellow",
+      "shadow": "blue",
+      "title_en": "Spin these",
+      "title_nl": "Zet ze maar op",
+      "items": [
+        {
+          "title": "Rise Up",
+          "year": "2025",
+          "cover": "assets/img/covers/rise-up.webp",
+          "url": "https://open.spotify.com/track/5Cp8l5tlM9LqHwFuwKH5oo"
+        },
+        {
+          "title": "Get Stoked",
+          "year": "2026",
+          "cover": "assets/img/covers/get-stoked.webp",
+          "url": "https://open.spotify.com/track/0ALaeDmSGlz8Zf45OnB9EO"
+        },
+        {
+          "title": "Crush",
+          "year": "2026",
+          "cover": "assets/img/covers/crush.webp",
+          "url": "https://open.spotify.com/track/52J27zNI16egu1SeHJh8lU"
+        },
+        {
+          "title": "The Paradox",
+          "year": "2026",
+          "cover": "assets/img/covers/the-paradox.webp",
+          "url": "https://open.spotify.com/track/7hDfcxLz9ZDXqsZMJSYfeg"
+        },
+        {
+          "title": "Take You Home",
+          "year": "2026",
+          "cover": "assets/img/covers/take-you-home.webp",
+          "url": "https://open.spotify.com/track/6rvQukrtUX0K5afL6iPjuV"
+        },
+        {
+          "title": "Like Shit",
+          "year": "2026",
+          "cover": "assets/img/covers/like-shit.webp",
+          "url": "https://open.spotify.com/track/6vFIenwOwh0TH0kTKQdW0R"
+        }
+      ]
+    },
+    {
+      "type": "videos",
+      "show": true,
+      "id": "watch",
+      "in_menu": true,
+      "menu_en": "Watch",
+      "menu_nl": "Kijken",
+      "color": "dark",
+      "shadow": "yellow",
+      "title_en": "Caught *on camera*",
+      "title_nl": "Op heterdaad *betrapt*",
+      "items": [
+        {
+          "youtube": "Qd--g-YI9hs",
+          "title": "The Paradox",
+          "caption_en": "live at Gluren bij de Buren, Delft.",
+          "caption_nl": "live bij Gluren bij de Buren, Delft."
+        }
+      ],
+      "note_en": "Videos only load from YouTube once you press play.",
+      "note_nl": "Video's laden pas van YouTube als je op play drukt."
+    },
+    {
+      "type": "gigs",
+      "show": true,
+      "id": "gigs",
+      "in_menu": true,
+      "menu_en": "Gigs",
+      "menu_nl": "Gigs",
+      "color": "dark",
+      "shadow": "cyan",
+      "title_en": "Been there, played that",
+      "title_nl": "Daar stonden we al",
+      "hint_en": "Move your mouse or slide your finger across a photo to flip through the night.",
+      "hint_nl": "Beweeg je muis of schuif met je vinger over een foto om door de avond te bladeren.",
+      "items": [
+        {
+          "date": "11.09.2026",
+          "venue": "Club3voor12",
+          "place_en": "Paardcafé · The Hague",
+          "place_nl": "Paardcafé · Den Haag",
+          "photos": [
+            "assets/img/gigs/g1-1.webp",
+            "assets/img/gigs/g1-2.webp",
+            "assets/img/gigs/g1-3.webp",
+            "assets/img/gigs/g1-4.webp"
+          ]
+        },
+        {
+          "date": "04.07.2026",
+          "venue": "Poppodium Phoenix",
+          "place_en": "Breda",
+          "place_nl": "Breda",
+          "photos": [
+            "assets/img/gigs/g2-1.webp",
+            "assets/img/gigs/g2-2.webp",
+            "assets/img/gigs/g2-3.webp",
+            "assets/img/gigs/g2-4.webp"
+          ]
+        },
+        {
+          "date": "19.06.2026",
+          "venue": "Rock Night · Akhnaton",
+          "place_en": "Amsterdam",
+          "place_nl": "Amsterdam",
+          "photos": []
+        },
+        {
+          "date": "01.02.2026",
+          "venue": "Gluren bij de Buren",
+          "place_en": "Delft",
+          "place_nl": "Delft",
+          "photos": [
+            "assets/img/gigs/g4-1.webp",
+            "assets/img/gigs/g4-2.webp",
+            "assets/img/gigs/g4-3.webp",
+            "assets/img/gigs/g4-4.webp"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "merch",
+      "show": false,
+      "id": "merch",
+      "in_menu": true,
+      "menu_en": "Merch",
+      "menu_nl": "Merch",
+      "color": "yellow",
+      "shadow": "cyan",
+      "title_en": "Wear the *plan*",
+      "title_nl": "Draag het *plan*",
+      "text_en": "Shirts, stickers and more. Coming soon.",
+      "text_nl": "Shirts, stickers en meer. Binnenkort.",
+      "shop_url": "",
+      "shop_en": "To the shop",
+      "shop_nl": "Naar de shop",
+      "items": []
+    },
+    {
+      "type": "contact",
+      "show": true,
+      "id": "contact",
+      "in_menu": true,
+      "highlight": true,
+      "menu_en": "Contact",
+      "menu_nl": "Contact",
+      "color": "blue",
+      "shadow": "yellow",
+      "title_en": "Stick us on your bill",
+      "title_nl": "Zet ons op je affiche",
+      "text_en": "Shows, festivals, support slots — get in touch.",
+      "text_nl": "Shows, festivals, voorprogramma’s — neem contact op.",
+      "email": "sticktotheplan.management@gmail.com",
+      "button_en": "Email us →",
+      "button_nl": "Mail ons →"
+    }
+  ]
+}

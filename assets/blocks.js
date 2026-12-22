@@ -1,0 +1,164 @@
+/* Stick to the Plan — renders the blocks of the landing page from content/home.json.
+   The content is edited in Pages CMS (see .pages.yml); this file only turns it into HTML. */
+(function () {
+  var data = null;
+  var NOTE = { en: 'Photos coming soon', nl: 'Foto’s volgen' };
+  var PHOTO = { en: 'Photo', nl: 'Foto' };
+  var PLAY = { en: 'Play', nl: 'Speel af' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // Text in *stars* gets the accent colour.
+  function accent(s) { return esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>'); }
+  function para(s) { return esc(s).replace(/\n/g, '<br>'); }
+  function t(o, key, lang) {
+    if (!o) return '';
+    var v = o[key + '_' + lang];
+    if (v == null || v === '') v = o[key + '_en'];
+    return v == null ? '' : v;
+  }
+  function safeUrl(u) {
+    u = String(u || '').trim();
+    if (/^(https?:|mailto:|#|assets\/|\/)/i.test(u)) return u;
+    return '';
+  }
+  function img(u) { u = String(u || '').trim(); return /^(https?:|assets\/|\/)/i.test(u) ? u : ''; }
+  function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, ''); }
+  function cls(b) {
+    var c = { yellow: 'c-yellow', cyan: 'c-cyan', blue: 'c-blue', dark: 'c-dark' }[b.color] || 'c-dark';
+    var s = { yellow: 's-yellow', cyan: 's-cyan', blue: 's-blue', none: 's-none' }[b.shadow] || 's-yellow';
+    return 'blk ' + c + ' ' + s;
+  }
+  function head(b, lang) {
+    var h = t(b, 'title', lang);
+    return h ? '<h2>' + accent(h) + '</h2>' : '';
+  }
+
+  var R = {
+    hero: function (b, lang, id) {
+      var btns = (b.buttons || []).map(function (x) {
+        var u = safeUrl(x.url); if (!u) return '';
+        return '<a class="btn ' + (x.style === 'black' ? 'btn-k' : 'btn-y') + '" href="' + esc(u) + '">' + esc(t(x, 'label', lang)) + '</a>';
+      }).join('');
+      var chips = (b.socials || []).filter(function (x) { return x.show !== false && safeUrl(x.url); }).map(function (x) {
+        return '<a href="' + esc(safeUrl(x.url)) + '">' + esc(x.name) + '</a>';
+      }).join('');
+      return '<section class="hero" id="' + id + '"><div class="inner">' +
+        '<h1 style="margin:0"><img class="biglogo" src="assets/img/logo.png" alt="Stick to the Plan" width="1179" height="408"></h1>' +
+        (t(b, 'tagline', lang) ? '<p class="tagline">' + esc(t(b, 'tagline', lang)) + '</p>' : '') +
+        (t(b, 'intro', lang) ? '<p class="intro">' + para(t(b, 'intro', lang)) + '</p>' : '') +
+        (btns ? '<div class="ctas">' + btns + '</div>' : '') +
+        (chips ? '<div class="chips">' + chips + '</div>' : '') +
+        '</div></section>';
+    },
+    quotes: function (b, lang, id) {
+      var q = (b.items || []).map(function (x) {
+        return '<figure><blockquote>' + esc(t(x, 'quote', lang)) + '</blockquote><figcaption>' + esc(t(x, 'source', lang)) + '</figcaption></figure>';
+      }).join('');
+      var note = b['note_' + lang];
+      return '<section class="' + cls(b) + ' press" id="' + id + '">' +
+        '<p class="kicker">' + accent(t(b, 'title', lang)) + '</p><div class="quotes">' + q + '</div>' +
+        (note ? '<p class="note">' + esc(note) + '</p>' : '') + '</section>';
+    },
+    music: function (b, lang, id) {
+      var c = (b.items || []).map(function (x) {
+        var u = safeUrl(x.url), im = img(x.cover);
+        var inner = (im ? '<img src="' + esc(im) + '" alt="' + esc(x.title) + ' cover" width="500" height="500" loading="lazy">' : '<div class="nocover"></div>') +
+          '<span>' + esc(x.title) + '<small>' + esc(x.year) + '</small></span>';
+        return u ? '<a class="cover" href="' + esc(u) + '">' + inner + '</a>' : '<div class="cover">' + inner + '</div>';
+      }).join('');
+      return '<section class="' + cls(b) + ' music" id="' + id + '">' + head(b, lang) + '<div class="covers">' + c + '</div></section>';
+    },
+    videos: function (b, lang, id) {
+      var v = (b.items || []).map(function (x) {
+        var yt = String(x.youtube || '').trim();
+        var m = yt.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); if (m) yt = m[1];
+        if (!/^[\w-]{11}$/.test(yt)) return '';
+        var cap = t(x, 'caption', lang);
+        return '<div class="vid"><div class="video" data-yt="' + yt + '" style="background-image:url(https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg)">' +
+          '<button type="button" aria-label="' + esc(PLAY[lang] + ' ' + (x.title || 'video')) + '"><span class="play"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0A0A"/></svg></span></button></div>' +
+          ((x.title || cap) ? '<p class="caption">' + (x.title ? '<strong>' + esc(x.title) + '</strong>' : '') + (x.title && cap ? ' — ' : '') + esc(cap) + '</p>' : '') + '</div>';
+      }).join('');
+      var note = t(b, 'note', lang);
+      return '<section class="' + cls(b) + ' watch" id="' + id + '">' + head(b, lang) +
+        '<div class="videos' + ((b.items || []).length > 1 ? ' multi' : '') + '">' + v + '</div>' +
+        (note ? '<p class="note muted">' + esc(note) + '</p>' : '') + '</section>';
+    },
+    gigs: function (b, lang, id) {
+      var cards = (b.items || []).map(function (x) {
+        var ph = (x.photos || []).map(img).filter(Boolean);
+        var place = t(x, 'place', lang);
+        var flip = ph.length ? ph.map(function (p, i) {
+          return '<img src="' + esc(p) + '" alt="' + esc('Stick to the Plan live, ' + x.venue + ', ' + PHOTO[lang].toLowerCase() + ' ' + (i + 1)) + '" width="640" height="800"' + (i ? ' loading="lazy"' : '') + '>';
+        }).join('') + (ph.length > 1 ? '<div class="dots">' + ph.map(function (p, i) { return '<button type="button" aria-label="' + PHOTO[lang] + ' ' + (i + 1) + '"></button>'; }).join('') + '</div>' : '')
+          : '<div class="empty">' + NOTE[lang] + '</div>';
+        return '<article class="card"><div class="flip">' + flip + '</div><div class="meta"><span class="d">' + esc(x.date) + '</span><span class="v">' + esc(x.venue) + '</span>' +
+          (place ? '<span class="c">' + esc(place) + '</span>' : '') + '</div></article>';
+      }).join('');
+      var hint = t(b, 'hint', lang);
+      return '<section class="' + cls(b) + ' gigs" id="' + id + '">' + head(b, lang) + (hint ? '<p class="hint">' + esc(hint) + '</p>' : '') + '<div class="cards">' + cards + '</div></section>';
+    },
+    merch: function (b, lang, id) {
+      var items = (b.items || []).map(function (x) {
+        var u = safeUrl(x.url), im = img(x.image);
+        var inner = (im ? '<img src="' + esc(im) + '" alt="' + esc(x.name) + '" loading="lazy">' : '<div class="nocover"></div>') +
+          '<span>' + esc(x.name) + '<small>' + esc(x.price) + '</small></span>';
+        return u ? '<a class="cover" href="' + esc(u) + '">' + inner + '</a>' : '<div class="cover">' + inner + '</div>';
+      }).join('');
+      var shop = safeUrl(b.shop_url);
+      return '<section class="' + cls(b) + ' merch" id="' + id + '">' + head(b, lang) +
+        (t(b, 'text', lang) ? '<p class="lead">' + para(t(b, 'text', lang)) + '</p>' : '') +
+        (items ? '<div class="covers">' + items + '</div>' : '') +
+        (shop ? '<p><a class="btn btn-k" href="' + esc(shop) + '">' + esc(t(b, 'shop', lang)) + '</a></p>' : '') + '</section>';
+    },
+    text: function (b, lang, id) {
+      var im = img(b.image), u = safeUrl(b.button_url);
+      return '<section class="' + cls(b) + ' textblk' + (im ? ' withimg' : '') + '" id="' + id + '"><div class="tx">' + head(b, lang) +
+        (t(b, 'body', lang) ? '<p class="lead">' + para(t(b, 'body', lang)) + '</p>' : '') +
+        (u && t(b, 'button', lang) ? '<p><a class="btn btn-k" href="' + esc(u) + '">' + esc(t(b, 'button', lang)) + '</a></p>' : '') + '</div>' +
+        (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : '') + '</section>';
+    },
+    contact: function (b, lang, id) {
+      var mail = String(b.email || '').trim();
+      return '<section class="' + cls(b) + ' contact" id="' + id + '"><div>' + head(b, lang) +
+        (t(b, 'text', lang) ? '<p>' + esc(t(b, 'text', lang)) + '</p>' : '') + '</div>' +
+        (/^[^@\s]+@[^@\s]+$/.test(mail) ? '<a class="mail" href="mailto:' + esc(mail) + '">' + esc(t(b, 'button', lang) || mail) + '</a>' : '') + '</section>';
+    }
+  };
+
+  function render(lang) {
+    if (!data) return;
+    var main = document.getElementById('blocks');
+    var menu = document.getElementById('menu');
+    var used = {};
+    var html = '', nav = '';
+    (data.blocks || []).forEach(function (b, i) {
+      var type = b.type || b._block;
+      if (b.show === false || !R[type]) return;
+      var id = slug(b.id) || (type + '-' + (i + 1));
+      while (used[id]) id += '-x';
+      used[id] = 1;
+      html += R[type](b, lang, id);
+      if (b.in_menu) nav += '<a href="#' + id + '"' + (b.highlight ? ' class="hl"' : '') + '>' + esc(t(b, 'menu', lang) || id) + '</a>';
+    });
+    main.innerHTML = html;
+    if (menu) menu.innerHTML = nav;
+    document.dispatchEvent(new CustomEvent('sttp:rendered'));
+  }
+
+  window.STTP_render = render;
+  fetch('content/home.json', { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      data = d;
+      render(document.documentElement.lang === 'nl' ? 'nl' : 'en');
+      if (location.hash && window.STTP_scrollTo) window.STTP_scrollTo(location.hash.slice(1), true);
+    })
+    .catch(function () {
+      var m = document.getElementById('blocks');
+      if (m) m.innerHTML = '<section class="blk c-dark s-yellow"><h2>Stick to the Plan</h2><p class="lead"><a href="mailto:sticktotheplan.management@gmail.com">sticktotheplan.management@gmail.com</a></p></section>';
+    });
+})();

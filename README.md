@@ -9,3 +9,10 @@ Statische site voor www.sticktotheplan.band (GitHub Pages).
 - `assets/img/` — logo, hoezen, gig-foto's, achtergrond
 
 Video's laden pas na een klik, via youtube-nocookie. Lettertypes (Anton, Inter, SIL OFL) staan lokaal, zonder Google Fonts.
+
+## Beheer (Pages CMS)
+
+- De blokken van de startpagina staan in `content/home.json` en worden door `assets/blocks.js` op de pagina gezet.
+- Bewerken: ga naar www.sticktotheplan.band/admin (of app.pagescms.org), log in met het GitHub-account van de band en kies deze repository → *Startpagina*.
+- Wat je daar kunt aanpassen, staat in `.pages.yml`.
+- Elke opslag is een nieuwe versie (commit); de site staat binnen een paar minuten bij.

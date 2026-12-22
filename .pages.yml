@@ -1,0 +1,543 @@
+# Beheer van de site via Pages CMS (app.pagescms.org).
+# Bepaalt welke velden je in de beheeromgeving ziet. Niet nodig om aan te passen.
+media:
+  input: assets/img
+  output: assets/img
+content:
+- name: home
+  label: Startpagina
+  type: file
+  path: content/home.json
+  fields:
+  - name: blocks
+    label: Blokken (sleep om de volgorde te wijzigen)
+    type: block
+    list: true
+    blockKey: type
+    blocks:
+    - name: hero
+      label: Opening (logo, tagline, knoppen)
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: tagline_en
+        label: Tagline (EN)
+        type: string
+      - name: tagline_nl
+        label: Tagline (NL)
+        type: string
+      - name: intro_en
+        label: Introtekst (EN)
+        type: text
+      - name: intro_nl
+        label: Introtekst (NL)
+        type: text
+      - name: buttons
+        label: Knoppen
+        type: object
+        list: true
+        fields:
+        - name: label_en
+          label: Knoptekst (EN)
+          type: string
+        - name: label_nl
+          label: Knoptekst (NL)
+          type: string
+        - name: url
+          label: Link
+          type: string
+          description: 'Een webadres, of #anker voor een blok op de pagina.'
+        - name: style
+          label: Stijl
+          type: select
+          options:
+            values:
+            - value: yellow
+              label: Geel
+            - value: black
+              label: Zwart
+          default: yellow
+      - name: socials
+        label: Sociale links
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Naam
+          type: string
+        - name: url
+          label: Link
+          type: string
+        - name: show
+          label: Tonen
+          type: boolean
+          default: true
+    - name: text
+      label: Tekstblok
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: &id001
+          values:
+          - value: dark
+            label: Zwart
+          - value: yellow
+            label: Geel
+          - value: cyan
+            label: Cyaan
+          - value: blue
+            label: Blauw
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: &id002
+          values:
+          - value: yellow
+            label: Geel
+          - value: cyan
+            label: Cyaan
+          - value: blue
+            label: Blauw
+          - value: none
+            label: Geen
+        default: yellow
+      - &id003
+        name: title_en
+        label: Kop (EN)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - &id004
+        name: title_nl
+        label: Kop (NL)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: body_en
+        label: Tekst (EN)
+        type: text
+      - name: body_nl
+        label: Tekst (NL)
+        type: text
+      - name: image
+        label: Afbeelding (optioneel)
+        type: image
+      - name: button_en
+        label: Knoptekst (optioneel) (EN)
+        type: string
+      - name: button_nl
+        label: Knoptekst (optioneel) (NL)
+        type: string
+      - name: button_url
+        label: Knoplink
+        type: string
+    - name: quotes
+      label: Quotes
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id001
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id002
+        default: yellow
+      - *id003
+      - *id004
+      - name: items
+        label: Quotes
+        type: object
+        list: true
+        fields:
+        - name: quote_en
+          label: Quote (EN)
+          type: text
+        - name: quote_nl
+          label: Quote (NL)
+          type: text
+        - name: source_en
+          label: Bron (EN)
+          type: string
+        - name: source_nl
+          label: Bron (NL)
+          type: string
+      - name: note_en
+        label: Voetnoot (EN)
+        type: string
+      - name: note_nl
+        label: Voetnoot (NL)
+        type: string
+    - name: music
+      label: Muziek (hoezen)
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id001
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id002
+        default: yellow
+      - *id003
+      - *id004
+      - name: items
+        label: Releases
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Titel
+          type: string
+        - name: year
+          label: Jaar
+          type: string
+        - name: cover
+          label: Hoes
+          type: image
+        - name: url
+          label: Link (bv. Spotify)
+          type: string
+    - name: videos
+      label: Video's (YouTube)
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id001
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id002
+        default: yellow
+      - *id003
+      - *id004
+      - name: items
+        label: Video's
+        type: object
+        list: true
+        fields:
+        - name: youtube
+          label: YouTube-link of -code
+          type: string
+        - name: title
+          label: Titel
+          type: string
+        - name: caption_en
+          label: Onderschrift (EN)
+          type: string
+        - name: caption_nl
+          label: Onderschrift (NL)
+          type: string
+      - name: note_en
+        label: Voetnoot (EN)
+        type: string
+      - name: note_nl
+        label: Voetnoot (NL)
+        type: string
+    - name: gigs
+      label: Gigs (met foto's)
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id001
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id002
+        default: yellow
+      - *id003
+      - *id004
+      - name: hint_en
+        label: Uitleg onder de kop (EN)
+        type: string
+      - name: hint_nl
+        label: Uitleg onder de kop (NL)
+        type: string
+      - name: items
+        label: Optredens
+        type: object
+        list: true
+        fields:
+        - name: date
+          label: Datum
+          type: string
+          description: Bijvoorbeeld 11.09.2026
+        - name: venue
+          label: Podium / naam
+          type: string
+        - name: place_en
+          label: Plaats (EN)
+          type: string
+        - name: place_nl
+          label: Plaats (NL)
+          type: string
+        - name: photos
+          label: Foto's (2–4 staand werkt het best)
+          type: image
+          list: true
+    - name: merch
+      label: Merch
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id001
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id002
+        default: yellow
+      - *id003
+      - *id004
+      - name: text_en
+        label: Tekst (EN)
+        type: text
+      - name: text_nl
+        label: Tekst (NL)
+        type: text
+      - name: items
+        label: Artikelen
+        type: object
+        list: true
+        fields:
+        - name: name
+          label: Naam
+          type: string
+        - name: price
+          label: Prijs
+          type: string
+        - name: image
+          label: Foto
+          type: image
+        - name: url
+          label: Link naar artikel
+          type: string
+      - name: shop_url
+        label: Link naar de shop (bv. Bandcamp)
+        type: string
+      - name: shop_en
+        label: Knoptekst shop (EN)
+        type: string
+      - name: shop_nl
+        label: Knoptekst shop (NL)
+        type: string
+    - name: contact
+      label: Contact
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id001
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id002
+        default: yellow
+      - *id003
+      - *id004
+      - name: text_en
+        label: Tekst (EN)
+        type: string
+      - name: text_nl
+        label: Tekst (NL)
+        type: string
+      - name: email
+        label: E-mailadres
+        type: string
+      - name: button_en
+        label: Knoptekst (EN)
+        type: string
+      - name: button_nl
+        label: Knoptekst (NL)
+        type: string

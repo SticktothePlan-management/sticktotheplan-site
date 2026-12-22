@@ -27,6 +27,7 @@
     document.querySelectorAll('.lang button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
+    if (window.STTP_render) window.STTP_render(lang);
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
@@ -75,19 +76,29 @@
     }
     requestAnimationFrame(step);
   }
-  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var id = a.getAttribute('href').slice(1);
-      if (!id || !document.getElementById(id)) return;
-      e.preventDefault();
-      closeMenu();
-      scrollToId(id);
-      if (history.replaceState) history.replaceState(null, '', id === 'top' ? location.pathname : '#' + id);
-    });
+  window.STTP_scrollTo = function (id, instant) {
+    if (instant) {
+      var el = document.getElementById(id), header = document.querySelector('.top');
+      if (el) window.scrollTo(0, id === 'top' ? 0 : el.getBoundingClientRect().top + window.pageYOffset - (header ? header.offsetHeight + 12 : 0));
+      return;
+    }
+    scrollToId(id);
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id || !document.getElementById(id)) return;
+    e.preventDefault();
+    closeMenu();
+    scrollToId(id);
+    if (history.replaceState) history.replaceState(null, '', id === 'top' ? location.pathname : '#' + id);
   });
 
+  function bind() {
   // Gig photo flip (mouse move or finger slide)
-  document.querySelectorAll('.flip').forEach(function (box) {
+  document.querySelectorAll('.flip:not([data-b])').forEach(function (box) {
+    box.setAttribute('data-b', '1');
     var imgs = box.querySelectorAll('img');
     var dots = box.querySelectorAll('.dots button');
     if (!imgs.length) return;
@@ -108,7 +119,8 @@
   });
 
   // YouTube: load player only after a click (youtube-nocookie)
-  document.querySelectorAll('.video[data-yt]').forEach(function (v) {
+  document.querySelectorAll('.video[data-yt]:not([data-b])').forEach(function (v) {
+    v.setAttribute('data-b', '1');
     var id = v.getAttribute('data-yt');
     var btn = v.querySelector('button');
     if (!btn) return;
@@ -122,4 +134,7 @@
       v.appendChild(f);
     });
   });
+  }
+  bind();
+  document.addEventListener('sttp:rendered', bind);
 })();
