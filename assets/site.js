@@ -96,20 +96,25 @@
   });
 
 
-  // Mobile: endless, centred carousel for the release covers
+  // Endless carousel with arrows (covers, gigs, merch): centred on mobile, left-aligned on desktop
   var mqMob = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+  var ARROW = { prev: { en: 'Previous', nl: 'Vorige' }, next: { en: 'Next', nl: 'Volgende' } };
+  function isMob() { return !!(mqMob && mqMob.matches); }
   function loopCarousel(el) {
-    if (!mqMob || !mqMob.matches || el.getAttribute('data-loop')) return;
+    if (el.getAttribute('data-loop')) return;
     var items = Array.prototype.slice.call(el.children);
     if (items.length < 2) return;
-    el.setAttribute('data-loop', '1');
     el.classList.add('loop');
+    // Only loop when not everything fits on screen
+    if (el.scrollWidth <= el.clientWidth + 4) { el.classList.remove('loop'); return; }
+    el.setAttribute('data-loop', '1');
     function clones() {
       var f = document.createDocumentFragment();
       items.forEach(function (it) {
         var c = it.cloneNode(true);
         c.setAttribute('aria-hidden', 'true');
         c.setAttribute('tabindex', '-1');
+        c.querySelectorAll('a,button').forEach(function (x) { x.setAttribute('tabindex', '-1'); });
         c.querySelectorAll('img').forEach(function (i) { i.removeAttribute('loading'); });
         f.appendChild(c);
       });
@@ -119,24 +124,48 @@
     el.appendChild(clones());
     function centre(node) { return node.offsetLeft - (el.clientWidth - node.offsetWidth) / 2; }
     function setW() { return items[0].offsetLeft - el.children[0].offsetLeft; }
-    function home() { el.scrollLeft = centre(items[0]); }
+    function startOf(node) { return isMob() ? centre(node) : node.offsetLeft - el.children[0].offsetLeft; }
+    function home() { el.scrollLeft = startOf(items[0]); }
     home();
     requestAnimationFrame(home);
     var timer;
     el.addEventListener('scroll', function () {
       clearTimeout(timer);
       timer = setTimeout(function () {
-        var w = setW(), start = centre(items[0]), x = el.scrollLeft;
+        var w = setW(), start = startOf(items[0]), x = el.scrollLeft;
         if (x < start - 2) el.scrollLeft = x + w;
         else if (x >= start + w - 2) el.scrollLeft = x - w;
       }, 140);
     }, { passive: true });
-  }
-  if (mqMob && mqMob.addEventListener) {
-    mqMob.addEventListener('change', function () {
-      if (window.STTP_render) window.STTP_render(document.documentElement.lang === 'nl' ? 'nl' : 'en');
+    // Arrows
+    var lang = document.documentElement.lang === 'nl' ? 'nl' : 'en';
+    var wrap = document.createElement('div');
+    wrap.className = 'car';
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    ['prev', 'next'].forEach(function (dir) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'car-btn car-' + dir;
+      btn.setAttribute('aria-label', ARROW[dir][lang]);
+      btn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>';
+      btn.addEventListener('click', function () {
+        var step = items[1].offsetLeft - items[0].offsetLeft;
+        el.scrollBy({ left: dir === 'prev' ? -step : step, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+      wrap.appendChild(btn);
     });
   }
+  // Rebuild after a real width change (not when a phone's address bar shows or hides)
+  var lastW = window.innerWidth, rz;
+  window.addEventListener('resize', function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () {
+      if (Math.abs(window.innerWidth - lastW) < 40) return;
+      lastW = window.innerWidth;
+      if (window.STTP_render) window.STTP_render(document.documentElement.lang === 'nl' ? 'nl' : 'en');
+    }, 300);
+  });
 
   var coarse = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
   function bind() {

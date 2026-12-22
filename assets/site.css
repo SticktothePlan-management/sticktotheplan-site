@@ -121,6 +121,19 @@ main{position:relative;z-index:1;padding:0 24px 40px}
 .sublead{margin:16px 0 0;color:var(--muted)}
 .blk:not(.c-dark) .sublead,.blk:not(.c-dark) .grid3 p,.blk:not(.c-dark) .notes{color:inherit;opacity:.85}
 .about h2{margin-bottom:20px}
+/* carousels (music, gigs, merch) */
+.car{position:relative}
+.covers.loop,.cards.loop{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;padding:0 0 8px;margin:0}
+.covers.loop::-webkit-scrollbar,.cards.loop::-webkit-scrollbar{display:none}
+.covers.loop{gap:24px}
+.covers.loop .cover{flex:0 0 calc((100% - 72px) / 4);scroll-snap-align:start}
+.cards.loop{gap:32px}
+.cards.loop .card{flex:0 0 calc((100% - 64px) / 3);scroll-snap-align:start}
+.car-btn{position:absolute;top:calc(50% - 46px);z-index:3;width:52px;height:52px;border-radius:50%;border:2px solid var(--paper);background:rgba(10,10,10,.55);color:var(--paper);display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);transition:background .15s,transform .15s}
+.car-btn:hover{background:rgba(10,10,10,.85);transform:scale(1.06)}
+.car-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.car-prev{left:-14px}.car-next{right:-14px}
+.gigs .car-btn{top:calc(50% - 60px)}
 footer{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:24px;background:var(--ink);border:3px solid #1F1F1F;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#9A9A9A;font-size:14px}
 .bar{display:none}
 
@@ -165,10 +178,12 @@ td:first-child{color:var(--yellow);font-weight:700}
   .covers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;gap:16px}
   .cover{flex:0 0 62%;scroll-snap-align:start}
   .videos.multi{grid-template-columns:1fr}
-  .covers.loop{position:relative;padding:0 0 8px;scrollbar-width:none;scroll-padding:0}
+  .covers.loop{gap:16px}
+  .car-btn{width:40px;height:40px}
+  .car-prev{left:-8px}.car-next{right:-8px}
   .covers.loop::-webkit-scrollbar{display:none}
   .covers.loop .cover{flex:0 0 68%;scroll-snap-align:center}
-  .cards.loop{position:relative;scrollbar-width:none;scroll-padding:0}
+  .cards.loop{gap:20px}
   .cards.loop::-webkit-scrollbar{display:none}
   .cards.loop .card{flex:0 0 76%;scroll-snap-align:center}
   .cards{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;gap:20px}
