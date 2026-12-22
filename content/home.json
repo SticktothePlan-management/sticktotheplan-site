@@ -184,6 +184,20 @@
       "hint_nl": "Beweeg je muis over een foto, of tik erop, om door de avond te bladeren.",
       "items": [
         {
+          "date": "02.10.2026",
+          "venue": "Podium Wateringen · WPC Nederland Drie",
+          "place_en": "Wateringen",
+          "place_nl": "Wateringen",
+          "photos": []
+        },
+        {
+          "date": "26.09.2026",
+          "venue": "Fat Air",
+          "place_en": "Scheveningen",
+          "place_nl": "Scheveningen",
+          "photos": []
+        },
+        {
           "date": "11.09.2026",
           "venue": "Club3voor12",
           "place_en": "Paardcafé · The Hague",
@@ -212,6 +226,20 @@
           "venue": "Mokum Amplified · Akhnaton",
           "place_en": "Amsterdam",
           "place_nl": "Amsterdam",
+          "photos": []
+        },
+        {
+          "date": "05.06.2026",
+          "venue": "O'Casey's Open Mic",
+          "place_en": "The Hague",
+          "place_nl": "Den Haag",
+          "photos": []
+        },
+        {
+          "date": "24.05.2026",
+          "venue": "BandUP · Musicon",
+          "place_en": "The Hague",
+          "place_nl": "Den Haag",
           "photos": []
         },
         {
