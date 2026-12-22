@@ -165,6 +165,9 @@ td:first-child{color:var(--yellow);font-weight:700}
   .covers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;gap:16px}
   .cover{flex:0 0 62%;scroll-snap-align:start}
   .videos.multi{grid-template-columns:1fr}
+  .covers.loop{position:relative;padding:0 0 8px;scrollbar-width:none;scroll-padding:0}
+  .covers.loop::-webkit-scrollbar{display:none}
+  .covers.loop .cover{flex:0 0 68%;scroll-snap-align:center}
   .cards{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;gap:20px}
   .card{flex:0 0 82%;scroll-snap-align:start}
   .flip{box-shadow:6px 6px 0 var(--blue)}

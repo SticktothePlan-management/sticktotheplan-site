@@ -95,7 +95,51 @@
     if (history.replaceState) history.replaceState(null, '', id === 'top' ? location.pathname : '#' + id);
   });
 
+
+  // Mobile: endless, centred carousel for the release covers
+  var mqMob = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
+  function loopCarousel(el) {
+    if (!mqMob || !mqMob.matches || el.getAttribute('data-loop')) return;
+    var items = Array.prototype.slice.call(el.children);
+    if (items.length < 2) return;
+    el.setAttribute('data-loop', '1');
+    el.classList.add('loop');
+    function clones() {
+      var f = document.createDocumentFragment();
+      items.forEach(function (it) {
+        var c = it.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.setAttribute('tabindex', '-1');
+        c.querySelectorAll('img').forEach(function (i) { i.removeAttribute('loading'); });
+        f.appendChild(c);
+      });
+      return f;
+    }
+    el.insertBefore(clones(), el.firstChild);
+    el.appendChild(clones());
+    function centre(node) { return node.offsetLeft - (el.clientWidth - node.offsetWidth) / 2; }
+    function setW() { return items[0].offsetLeft - el.children[0].offsetLeft; }
+    function home() { el.scrollLeft = centre(items[0]); }
+    home();
+    requestAnimationFrame(home);
+    var timer;
+    el.addEventListener('scroll', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var w = setW(), start = centre(items[0]), x = el.scrollLeft;
+        if (x < start - 2) el.scrollLeft = x + w;
+        else if (x >= start + w - 2) el.scrollLeft = x - w;
+      }, 140);
+    }, { passive: true });
+  }
+  if (mqMob && mqMob.addEventListener) {
+    mqMob.addEventListener('change', function () {
+      if (window.STTP_render) window.STTP_render(document.documentElement.lang === 'nl' ? 'nl' : 'en');
+    });
+  }
+
   function bind() {
+    document.querySelectorAll('.music .covers').forEach(loopCarousel);
   // Gig photo flip (mouse move or finger slide)
   document.querySelectorAll('.flip:not([data-b])').forEach(function (box) {
     box.setAttribute('data-b', '1');
