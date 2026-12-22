@@ -76,7 +76,7 @@ main{position:relative;z-index:1;padding:0 24px 40px}
 .hint{margin:-12px 0 24px;color:var(--muted)}
 .cards{display:flex;flex-wrap:wrap;gap:32px}
 .card{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.flip{position:relative;aspect-ratio:4/5;border:3px solid var(--paper);box-shadow:8px 8px 0 var(--blue);overflow:hidden;touch-action:pan-y;cursor:ew-resize;background:#161616}
+.flip{position:relative;aspect-ratio:4/5;border:3px solid var(--paper);box-shadow:8px 8px 0 var(--blue);overflow:hidden;touch-action:pan-x pan-y;cursor:ew-resize;background:#161616}
 .flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .flip img.on{opacity:1}
 .flip .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8A8A8A;font-size:14px;padding:16px;text-align:center}
@@ -168,6 +168,9 @@ td:first-child{color:var(--yellow);font-weight:700}
   .covers.loop{position:relative;padding:0 0 8px;scrollbar-width:none;scroll-padding:0}
   .covers.loop::-webkit-scrollbar{display:none}
   .covers.loop .cover{flex:0 0 68%;scroll-snap-align:center}
+  .cards.loop{position:relative;scrollbar-width:none;scroll-padding:0}
+  .cards.loop::-webkit-scrollbar{display:none}
+  .cards.loop .card{flex:0 0 76%;scroll-snap-align:center}
   .cards{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 12px;gap:20px}
   .card{flex:0 0 82%;scroll-snap-align:start}
   .flip{box-shadow:6px 6px 0 var(--blue)}

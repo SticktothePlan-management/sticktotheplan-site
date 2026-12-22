@@ -138,8 +138,9 @@
     });
   }
 
+  var coarse = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
   function bind() {
-    document.querySelectorAll('.music .covers').forEach(loopCarousel);
+    document.querySelectorAll('.music .covers, .merch .covers, .gigs .cards').forEach(loopCarousel);
   // Gig photo flip (mouse move or finger slide)
   document.querySelectorAll('.flip:not([data-b])').forEach(function (box) {
     box.setAttribute('data-b', '1');
@@ -153,7 +154,13 @@
       imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
       dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === i)); });
     }
+    // Touch: tap for the next photo, so swiping still scrolls the carousel
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('.dots')) return;
+      if (coarse && coarse.matches) show((cur + 1) % imgs.length);
+    });
     box.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
       var r = box.getBoundingClientRect();
       var k = Math.floor((e.clientX - r.left) / r.width * imgs.length);
       show(Math.max(0, Math.min(imgs.length - 1, k)));

@@ -180,8 +180,8 @@
       "shadow": "cyan",
       "title_en": "Been there, played that",
       "title_nl": "Daar stonden we al",
-      "hint_en": "Move your mouse or slide your finger across a photo to flip through the night.",
-      "hint_nl": "Beweeg je muis of schuif met je vinger over een foto om door de avond te bladeren.",
+      "hint_en": "Move your mouse across a photo, or tap it, to flip through the night.",
+      "hint_nl": "Beweeg je muis over een foto, of tik erop, om door de avond te bladeren.",
       "items": [
         {
           "date": "11.09.2026",
