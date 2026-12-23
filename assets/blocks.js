@@ -2,6 +2,8 @@
    The content is edited in Pages CMS (see .pages.yml); this file only turns it into HTML. */
 (function () {
   var data = null;
+  // ?preview in the address shows hidden blocks too, marked, for checking before switching them on
+  var PREVIEW = /[?&]preview\b/.test(location.search);
   var root = document.getElementById('blocks');
   var BASE = (root && root.getAttribute('data-base')) || '';
   var SRC = (root && root.getAttribute('data-src')) || 'content/home.json';
@@ -216,13 +218,16 @@
     var html = '', nav = '';
     (data.blocks || []).forEach(function (b, i) {
       var type = b.type || b._block;
-      if (b.show === false || !R[type]) return;
+      if (!R[type] || (b.show === false && !PREVIEW)) return;
       var id = slug(b.id) || (type + '-' + (i + 1));
       while (used[id]) id += '-x';
       used[id] = 1;
-      html += R[type](b, lang, id);
+      var out = R[type](b, lang, id);
+      if (b.show === false) out = '<div class="pv-hidden" data-pv="' + (lang === 'nl' ? 'Verborgen blok · alleen zichtbaar in voorvertoning' : 'Hidden block · preview only') + '">' + out + '</div>';
+      html += out;
       if (b.in_menu) nav += '<a href="#' + id + '"' + (b.highlight ? ' class="hl"' : '') + '>' + esc(t(b, 'menu', lang) || id) + '</a>';
     });
+    if (PREVIEW) html = '<div class="pv-bar">' + (lang === 'nl' ? 'Voorvertoning: verborgen blokken staan erbij (gestippeld). Bezoekers zien die niet.' : 'Preview: hidden blocks are shown (dashed). Visitors do not see them.') + '</div>' + html;
     main.innerHTML = html;
     if (menu) menu.innerHTML = nav;
     if (main.querySelector('.bit-widget-initializer')) {
