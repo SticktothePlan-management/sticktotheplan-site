@@ -468,9 +468,9 @@
       "type": "newsletter"
     },
     {
-      "show": false,
+      "show": true,
       "id": "news",
-      "in_menu": false,
+      "in_menu": true,
       "menu_en": "News",
       "menu_nl": "Nieuws",
       "highlight": false,
