@@ -21,6 +21,7 @@ const CFG = {
   FOLDER: 'Nieuwsbrief-archief',   // map in Drive voor archief en afbeeldingen
   FAN: 'Stick to the Plan-fan',     // invulling van {{naam}} als iemand geen naam opgaf (en in het archief)
   TEST_NAME: 'Michiel',             // invulling van {{naam}} in de testmail
+  CONTACT: 'sticktotheplan.management@gmail.com', // contactregel in de voettekst
   SOCIAL: [
     ['Spotify', 'https://open.spotify.com/artist/4fH2cRnUnoJHysLrXB2Mzv'],
     ['Instagram', 'https://www.instagram.com/sticktotheplan.band/'],
@@ -171,7 +172,7 @@ function archiveJson_(limit, callback) {
 function viewIssue_(nr) {
   const sh = tab_('Archief', ARCHIEF);
   const v = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, ARCHIEF.length).getValues() : [];
-  const r = v.filter(function (x) { return x[0] === nr && x[5] !== 'concept'; })[0];
+  const r = v.filter(function (x) { return x[0] === nr && (x[5] === 'verstuurd' || x[5] === 'bezig'); })[0];
   if (!r) return page_('Niet gevonden', '<p>Deze nieuwsbrief bestaat niet.</p>');
   const html = DriveApp.getFileById(r[3]).getBlob().getDataAsString('UTF-8');
   return HtmlService.createHtmlOutput(html).setTitle(r[2] + ' · Stick to the Plan')
@@ -237,7 +238,7 @@ function buildFromDraft_() {
   if (!drafts.length) { SpreadsheetApp.getUi().alert('Geen concept gevonden. Maak in Gmail een concept met een onderwerp dat begint met ' + CFG.TAG + '.'); return null; }
   const msg = drafts[0].getMessage();
   const subject = msg.getSubject().slice(CFG.TAG.length).trim() || 'Nieuwsbrief';
-  let html = msg.getBody();
+  let html = stripSignature_(msg.getBody());
   // inline afbeeldingen naar Drive (openbaar leesbaar), zodat ze in elke mail en in het archief werken
   const inline = msg.getAttachments({ includeInlineImages: true, includeAttachments: false });
   if (inline.length) {
@@ -250,7 +251,20 @@ function buildFromDraft_() {
       html = html.replace(c, 'src="https://lh3.googleusercontent.com/d/' + f.getId() + '" style="max-width:100%;height:auto"');
     });
   }
-  return { subject: subject, html: html, text: msg.getPlainBody() };
+  return { subject: subject, html: html, text: stripSignatureText_(msg.getPlainBody()) };
+}
+
+/** Haalt de automatische Gmail-handtekening uit het concept (Gmail markeert die met gmail_signature). */
+function stripSignature_(html) {
+  const m = html.search(/<div[^>]*(class="[^"]*gmail_signature|data-smartmail="gmail_signature")/i);
+  if (m < 0) return html;
+  let cut = html.slice(0, m);
+  cut = cut.replace(/(<div>\s*<br\s*\/?>\s*<\/div>\s*)?(--|&#8212;|—)(\s|&nbsp;)*(<br\s*\/?>)?\s*$/i, '');
+  return cut;
+}
+function stripSignatureText_(text) {
+  const i = String(text).search(/\n-- ?\n/);
+  return i < 0 ? text : String(text).slice(0, i);
 }
 
 /* ---------------- Contacten (People API) ---------------- */
@@ -320,6 +334,7 @@ function wrap_(title, inner, unsub, lang, isPage) {
     (isPage ? '' : '<div style="font-family:Impact,\'Arial Black\',Arial,sans-serif;font-size:30px;line-height:1.05;text-transform:uppercase;margin:0 0 18px">' + esc_(title) + '</div>') +
     inner + '</td></tr>' +
     '<tr><td align="center" style="padding:26px 10px 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#F2F2F2">' + social + '</td></tr>' +
+    '<tr><td align="center" style="padding:2px 10px 6px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#F2F2F2">' + (nl ? 'Boekingen en vragen: ' : 'Bookings and questions: ') + '<a href="mailto:' + CFG.CONTACT + '" style="color:#00E5FF;text-decoration:none">' + CFG.CONTACT + '</a></td></tr>' +
     '<tr><td align="center" style="padding:8px 10px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#9A9A9A">' + foot +
     '<br><a href="' + CFG.SITE + '" style="color:#9A9A9A">sticktotheplan.band</a></td></tr>' +
     '</table></td></tr></table></body></html>';
