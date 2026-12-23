@@ -186,6 +186,7 @@
       "items": [
         {
           "youtube": "Qd--g-YI9hs",
+          "vertical": false,
           "title": "The Paradox",
           "caption_en": "live at Gluren bij de Buren, Delft.",
           "caption_nl": "live bij Gluren bij de Buren, Delft."
@@ -213,13 +214,24 @@
           "date": "02.10.2026",
           "venue": "Podium Wateringen · WPC Nederland Drie",
           "place_en": "Wateringen",
-          "place_nl": "Wateringen"
+          "place_nl": "Wateringen",
+          "photos": [
+            "assets/img/gigs/PHOTO-2026-10-06-18-00-10.jpg",
+            "assets/img/gigs/PHOTO-2026-10-06-18-00-09 2.jpg",
+            "assets/img/gigs/PHOTO-2026-10-06-18-00-09.jpg"
+          ]
         },
         {
           "date": "26.09.2026",
           "venue": "Fat Air",
           "place_en": "Scheveningen",
-          "place_nl": "Scheveningen"
+          "place_nl": "Scheveningen",
+          "photos": [
+            "assets/1f46252b-866d-4f79-b5ee-729a46b1eb04.JPG",
+            "assets/f7759fcf-25bf-4ce0-a856-102054f4827a.JPG",
+            "assets/IMG_3303.PNG",
+            "assets/babc698d-0524-467a-8d7e-9d843af40851.JPG"
+          ]
         },
         {
           "date": "11.09.2026",
@@ -229,8 +241,7 @@
           "photos": [
             "assets/img/gigs/g1-1.webp",
             "assets/img/gigs/g1-2.webp",
-            "assets/img/gigs/g1-3.webp",
-            "assets/img/gigs/g1-4.webp"
+            "assets/img/gigs/g1-3.webp"
           ]
         },
         {
