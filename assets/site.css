@@ -221,6 +221,8 @@ main{position:relative;z-index:1;padding:0 24px 40px}
 .na-list a{display:grid;grid-template-columns:130px 1fr auto;gap:16px;align-items:center;padding:14px 4px;color:inherit;text-decoration:none}
 .na-list a:hover .na-subj{text-decoration:underline}
 .na-date{font-weight:700;opacity:.8}
+.na-nr{display:inline-block;min-width:2.2em;opacity:1}
+.na-list a{grid-template-columns:170px 1fr auto}
 .na-subj{font:400 22px/1.15 Anton,sans-serif;text-transform:uppercase}
 .na-go{font-size:22px}
 .na-empty{padding:14px 4px;opacity:.8;border:0!important}

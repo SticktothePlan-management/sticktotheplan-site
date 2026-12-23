@@ -64,7 +64,7 @@
           var date = p.length === 3 ? (+p[2]) + ' ' + months[(+p[1]) - 1] + ' ' + p[0] : '';
           var safe = /^https:\/\/script\.google(usercontent)?\.com\//.test(it.url) ? it.url : '#';
           var subj = String(it.subject || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
-          return '<li><a href="' + safe + '" target="_blank" rel="noopener"><span class="na-date">' + date + '</span><span class="na-subj">' + subj + '</span><span class="na-go" aria-hidden="true">→</span></a></li>';
+          return '<li><a href="' + safe + '" target="_blank" rel="noopener"><span class="na-date">' + (it.nr ? '<b class="na-nr">#' + (+it.nr) + '</b> ' : '') + date + '</span><span class="na-subj">' + subj + '</span><span class="na-go" aria-hidden="true">→</span></a></li>';
         }).join('');
       })
       .catch(function () { ul.innerHTML = empty ? '<li class="na-empty">' + empty + '</li>' : ''; });

@@ -6,7 +6,8 @@
  *  - aanmelden vanaf de site (met bevestigingsmail = dubbele opt-in) en afmelden;
  *  - leden bijhouden in tab "Leden", bevestigde leden in Google Contacten met label "Nieuwsbrief";
  *  - een Gmail-concept met "[Nieuwsbrief]" in het onderwerp in de huisstijl versturen, per lid apart;
- *    {{naam}} in het concept wordt per lid de opgegeven voornaam (of CFG.FAN);
+ *    {{naam}} in het concept wordt per lid de opgegeven voornaam (of CFG.FAN),
+ *    {{nummer}} het nummer van de nieuwsbrief en {{datum}} de verzenddatum;
  *  - verstuurde nieuwsbrieven bewaren (tab "Archief" + map in Drive) en als lijst leveren aan de site.
  *
  * Menu in de Sheet: Nieuwsbrief → Opzetten / Testmail naar mezelf / Versturen naar alle leden.
@@ -182,8 +183,9 @@ function viewIssue_(nr) {
 /* ---------------- versturen ---------------- */
 
 function sendTest() {
-  const issue = buildFromDraft_();
+  let issue = buildFromDraft_();
   if (!issue) return;
+  issue = applyVars_(issue, nextNr_());
   const me = Session.getEffectiveUser().getEmail();
   GmailApp.sendEmail(me, '[TEST] ' + personal_(issue.subject, CFG.TEST_NAME), personal_(issue.text, CFG.TEST_NAME), { htmlBody: wrap_(personal_(issue.subject, CFG.TEST_NAME), personal_(issue.html, CFG.TEST_NAME, true), '#', 'nl'), name: CFG.NAME });
   SpreadsheetApp.getUi().alert('Testmail verstuurd naar ' + me + '.\nZiet hij er goed uit? Kies dan "Versturen naar alle leden".');
@@ -191,7 +193,7 @@ function sendTest() {
 
 function sendAll() {
   const ui = SpreadsheetApp.getUi();
-  const issue = buildFromDraft_();
+  let issue = buildFromDraft_();
   if (!issue) return;
   const leden = tab_('Leden', LEDEN), arch = tab_('Archief', ARCHIEF);
   const lv = leden.getLastRow() > 1 ? leden.getRange(2, 1, leden.getLastRow() - 1, LEDEN.length).getValues() : [];
@@ -200,18 +202,21 @@ function sendAll() {
 
   // bestaand nummer voor hetzelfde onderwerp (doorgaan na een onderbreking) of een nieuw nummer
   const av = arch.getLastRow() > 1 ? arch.getRange(2, 1, arch.getLastRow() - 1, ARCHIEF.length).getValues() : [];
-  let entry = av.map(function (r, i) { return { r: i + 2, v: r }; }).filter(function (x) { return x.v[2] === issue.subject; }).pop();
-  if (entry && entry.v[5] === 'verstuurd') { ui.alert('"' + issue.subject + '" is al verstuurd. Verwijder het concept of geef het een nieuw onderwerp.'); return; }
+  let entry = av.map(function (r, i) { return { r: i + 2, v: r }; }).filter(function (x) { return x.v[2] === personal_(applyVars_(issue, Number(x.v[0])).subject, ''); }).pop();
+  if (entry && entry.v[5] === 'verstuurd') { ui.alert('"' + entry.v[2] + '" is al verstuurd. Verwijder het concept of geef het een nieuw onderwerp.'); return; }
   const todo = actief.filter(function (x) { return !entry || Number(x.v[9]) !== Number(entry.v[0]); });
   if (ui.alert('Versturen', '"' + issue.subject + '" gaat naar ' + todo.length + ' leden. Doorgaan?', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
 
   if (!entry) {
     const nr = av.reduce(function (m, r) { return Math.max(m, Number(r[0]) || 0); }, 0) + 1;
-    const file = folder_().createFile('Nieuwsbrief ' + nr + ' - ' + issue.subject + '.html', wrap_(personal_(issue.subject, ''), personal_(issue.html, '', true), null, 'nl'), MimeType.HTML);
-    arch.appendRow([nr, new Date(), issue.subject, file.getId(), 0, 'bezig']);
-    entry = { r: arch.getLastRow(), v: [nr, new Date(), issue.subject, file.getId(), 0, 'bezig'] };
+    const v1 = applyVars_(issue, nr);
+    const file = folder_().createFile('Nieuwsbrief ' + nr + ' - ' + v1.subject + '.html', wrap_(personal_(v1.subject, ''), personal_(v1.html, '', true), null, 'nl'), MimeType.HTML);
+    arch.appendRow([nr, new Date(), personal_(v1.subject, ''), file.getId(), 0, 'bezig']);
+    entry = { r: arch.getLastRow(), v: [nr, new Date(), personal_(v1.subject, ''), file.getId(), 0, 'bezig'] };
   }
   const nr = Number(entry.v[0]);
+  const raw = issue;
+  issue = applyVars_(raw, nr);
   let sent = Number(entry.v[4]) || 0, stopped = false;
   for (let i = 0; i < todo.length; i++) {
     if (MailApp.getRemainingDailyQuota() < 2) { stopped = true; break; }
@@ -305,6 +310,21 @@ function findToken_(sh, token) {
 function personal_(str, name, isHtml) {
   const n = String(name || '').trim() || CFG.FAN;
   return String(str).replace(/\{\{\s*(naam|name)\s*\}\}/gi, isHtml ? esc_(n) : n);
+}
+/** Vult {{nummer}} en {{datum}} in (voor iedereen gelijk). */
+function issueVars_(str, nr, date) {
+  const months = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  const d = date || new Date();
+  const datum = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  return String(str).replace(/\{\{\s*(nummer|number|nr)\s*\}\}/gi, String(nr)).replace(/\{\{\s*(datum|date)\s*\}\}/gi, datum);
+}
+function nextNr_() {
+  const arch = tab_('Archief', ARCHIEF);
+  const av = arch.getLastRow() > 1 ? arch.getRange(2, 1, arch.getLastRow() - 1, 1).getValues() : [];
+  return av.reduce(function (m, r) { return Math.max(m, Number(r[0]) || 0); }, 0) + 1;
+}
+function applyVars_(issue, nr) {
+  return { subject: issueVars_(issue.subject, nr), html: issueVars_(issue.html, nr), text: issueVars_(issue.text, nr) };
 }
 function unsubLink_(token) { return ScriptApp.getService().getUrl() + '?action=unsubscribe&t=' + token; }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
