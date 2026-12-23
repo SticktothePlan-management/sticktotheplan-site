@@ -54,6 +54,8 @@ Een pagina bestaat uit **blokken** die over de achtergrondfoto schuiven. In het 
 | Video's (YouTube) | één of meer video's; plak de YouTube-link |
 | Gigs (met foto's) | optredens met datum, podium, plaats en 2–4 foto's |
 | Merch (winkel) | artikelen, winkelwagen, verzending en betaallink (zie §4) |
+| Nieuwsbrief (aanmelden) | inschrijf- en uitschrijfformulier (zie §5b) |
+| Nieuwsbrief-archief | lijst van verstuurde nieuwsbrieven (zie §5b) |
 | Contact | kop, tekst, e-mailadres en knoptekst |
 | Paginakop, Bio, Rider | alleen zinvol op de EPK en de riderpagina |
 
@@ -103,6 +105,14 @@ Zet een blok klaar met **Zichtbaar op de site** uit en sla op. Open daarna:
 
 Je ziet de site zoals bezoekers hem zien, plus alle verborgen blokken met een roze gestippelde rand en het label *Verborgen blok*. Alles werkt, ook de winkelwagen. Tevreden? Zet het vinkje aan. Dit is geen beveiliging: wie het ?preview-adres kent, ziet de verborgen blokken ook.
 
+## 5b. Nieuwsbrief
+
+Inschrijven, uitschrijven, versturen en het archief lopen via een Google Apps Script in het bandaccount, vast aan de Sheet **Nieuwsbrief STTP**. De volledige installatie en het versturen staan in [`apps-script/HANDLEIDING.md`](apps-script/HANDLEIDING.md). Kort:
+
+- **Blokken:** *Nieuwsbrief (aanmelden)* en *Nieuwsbrief-archief*. Beide hebben het veld **Webapp-adres (Apps Script)** nodig (eindigt op `/exec`).
+- **Versturen:** Gmail-concept in het bandaccount met onderwerp `[Nieuwsbrief] …` → Sheet → menu **Nieuwsbrief** → *Testmail naar mezelf* → *Versturen naar alle leden*. De mail krijgt automatisch de huisstijl en een persoonlijke uitschrijflink; daarna staat hij in het archiefblok.
+- **Leden** staan in de Sheet (tab Leden) en, na bevestiging, in Google Contacten met label **Nieuwsbrief**.
+
 ## 6. Iets misgegaan?
 
 - Elke opslag is een versie. Op github.com → deze repository → **Commits** zie je alle wijzigingen; Claude (in het STTP-project) kan een eerdere versie terugzetten.
@@ -117,6 +127,7 @@ Je ziet de site zoals bezoekers hem zien, plus alle verborgen blokken met een ro
 - `content/home.json`, `content/epk.json`, `content/rider.json` — alle inhoud (bewerkt via Pages CMS, ingesteld in `.pages.yml`).
 - `assets/site.js` — taal, menu, soepel scrollen, carrousels, foto's bladeren, YouTube-knop, voorvertoning.
 - `assets/merch.js` — productvenster, vergroten, winkelwagen (bewaard in de browser), bestellen.
+- `assets/newsletter.js` — aanmeld-/afmeldformulier en archieflijst; `apps-script/` — de code van het nieuwsbriefscript (wordt in Google geplakt, niet door de site gebruikt).
 - `assets/text.js` — vaste teksten (menu, voettekst, EPK-kop) in EN/NL.
 - `assets/site.css` — opmaak; kleuren: geel `#FFE600`, cyaan `#00E5FF`, blauw `#2D6BFF`, inkt `#0A0A0A`.
 - Lettertypes Anton en Inter staan lokaal (geen Google Fonts). Bandsintown laadt zijn eigen widget-script.

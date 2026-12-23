@@ -201,6 +201,29 @@
         (page ? '<p><a class="btn btn-k" href="' + esc(page) + '">' + esc(t(b, 'button', lang) || 'Bandsintown') + '</a></p>' : '') +
         '</section>';
     },
+    newsletter: function (b, lang, id) {
+      var L2 = lang === 'nl'
+        ? { email: 'E-mailadres', name: 'Voornaam (optioneel)', unsub: 'Uitschrijven?', unsubBtn: 'Stuur uitschrijflink', back: 'Toch inschrijven', consent: 'Ik wil de nieuwsbrief ontvangen.' }
+        : { email: 'E-mail address', name: 'First name (optional)', unsub: 'Unsubscribe?', unsubBtn: 'Send unsubscribe link', back: 'Sign up instead', consent: 'I want to receive the newsletter.' };
+      return '<section class="' + cls(b) + ' newsletter" id="' + id + '">' + head(b, lang) +
+        (t(b, 'text', lang) ? '<p class="lead">' + para(t(b, 'text', lang)) + '</p>' : '') +
+        '<form class="nl-form" data-endpoint="' + esc(String(b.endpoint || '').trim()) + '" data-mode="subscribe" novalidate>' +
+          '<div class="nl-row"><label class="nl-fld"><span>' + L2.email + ' *</span><input type="email" name="email" required autocomplete="email"></label>' +
+          '<label class="nl-fld nl-name"><span>' + L2.name + '</span><input type="text" name="name" autocomplete="given-name" maxlength="80"></label></div>' +
+          '<label class="nl-hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
+          '<label class="nl-consent"><input type="checkbox" name="consent" required> <span>' + esc(t(b, 'consent', lang) || L2.consent) + '</span></label>' +
+          '<p class="nl-msg" role="status"></p>' +
+          '<p class="nl-actions"><button type="submit" class="btn btn-y nl-sub">' + esc(t(b, 'button', lang) || 'OK') + '</button>' +
+          '<button type="submit" class="btn btn-k nl-unsub">' + L2.unsubBtn + '</button>' +
+          '<button type="button" class="linkish nl-toggle" data-a="' + esc(L2.unsub) + '" data-b="' + esc(L2.back) + '">' + L2.unsub + '</button></p>' +
+          (t(b, 'privacy', lang) ? '<p class="note muted nl-privacy">' + esc(t(b, 'privacy', lang)) + '</p>' : '') +
+        '</form><template class="nl-texts">' + JSON.stringify({ ok: t(b, 'ok', lang), already: t(b, 'already', lang), unsub: t(b, 'unsub_ok', lang), err: t(b, 'error', lang), bad: lang === 'nl' ? 'Vul een geldig e-mailadres in en vink het vakje aan.' : 'Enter a valid e-mail address and tick the box.', bad2: lang === 'nl' ? 'Vul een geldig e-mailadres in.' : 'Enter a valid e-mail address.', off: lang === 'nl' ? 'Inschrijven kan binnenkort.' : 'Sign-up opens soon.' }).replace(/</g, '\\u003c') + '</template></section>';
+    },
+    newsarchive: function (b, lang, id) {
+      return '<section class="' + cls(b) + ' newsarchive" id="' + id + '">' + head(b, lang) +
+        (t(b, 'text', lang) ? '<p class="lead">' + para(t(b, 'text', lang)) + '</p>' : '') +
+        '<ul class="na-list" data-endpoint="' + esc(String(b.endpoint || '').trim()) + '" data-limit="' + (parseInt(b.limit, 10) || 12) + '" data-empty="' + esc(t(b, 'empty', lang)) + '" data-lang="' + lang + '"></ul></section>';
+    },
     contact: function (b, lang, id) {
       var mail = String(b.email || '').trim();
       return '<section class="' + cls(b) + ' contact" id="' + id + '"><div>' + head(b, lang) +
