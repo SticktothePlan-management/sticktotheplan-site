@@ -23,6 +23,7 @@ const CFG = {
   FAN: 'Stick to the Plan-fan',     // invulling van {{naam}} als iemand geen naam opgaf (en in het archief)
   TEST_NAME: 'Michiel',             // invulling van {{naam}} in de testmail
   CONTACT: 'sticktotheplan.management@gmail.com', // contactregel in de voettekst
+  REF: 'nieuwsbrief',               // ?ref=… op links naar de site (zichtbaar in Cloudflare Web Analytics)
   SOCIAL: [
     ['Spotify', 'https://open.spotify.com/artist/4fH2cRnUnoJHysLrXB2Mzv'],
     ['Instagram', 'https://www.instagram.com/sticktotheplan.band/'],
@@ -326,6 +327,19 @@ function nextNr_() {
 function applyVars_(issue, nr) {
   return { subject: issueVars_(issue.subject, nr), html: issueVars_(issue.html, nr), text: issueVars_(issue.text, nr) };
 }
+/** Zet ?ref=nieuwsbrief achter een link naar de eigen site (als die er nog niet staat). */
+function ref_(url) {
+  url = String(url);
+  if (!/^https?:\/\/(www\.)?sticktotheplan\.band/i.test(url) || /[?&]ref=/.test(url)) return url;
+  const hash = url.indexOf('#'), base = hash < 0 ? url : url.slice(0, hash), frag = hash < 0 ? '' : url.slice(hash);
+  return base + (base.indexOf('?') < 0 ? '?' : '&') + 'ref=' + CFG.REF + frag;
+}
+/** Ook links naar de site die je zelf in het concept zet, krijgen ?ref=nieuwsbrief. */
+function refLinks_(html) {
+  return String(html).replace(/href=(["'])(https?:\/\/(?:www\.)?sticktotheplan\.band[^"']*)\1/gi, function (m, q, u) {
+    return 'href=' + q + ref_(u.replace(/&amp;/g, '&')).replace(/&/g, '&amp;') + q;
+  });
+}
 function unsubLink_(token) { return ScriptApp.getService().getUrl() + '?action=unsubscribe&t=' + token; }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function esc_(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -349,13 +363,13 @@ function wrap_(title, inner, unsub, lang, isPage) {
     '<body style="margin:0;padding:0;background:#0A0A0A">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A0A0A"><tr><td align="center" style="padding:28px 12px">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px">' +
-    '<tr><td align="center" style="padding:0 0 22px"><a href="' + CFG.SITE + '"><img src="' + CFG.LOGO + '" alt="Stick to the Plan" width="260" style="display:block;width:260px;max-width:70%;height:auto;border:0"></a></td></tr>' +
+    '<tr><td align="center" style="padding:0 0 22px"><a href="' + ref_(CFG.SITE + '/') + '"><img src="' + CFG.LOGO + '" alt="Stick to the Plan" width="260" style="display:block;width:260px;max-width:70%;height:auto;border:0"></a></td></tr>' +
     '<tr><td style="background:#F2F2F2;border:3px solid #0A0A0A;box-shadow:8px 8px 0 #FFE600;padding:30px 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#0A0A0A">' +
     (isPage ? '' : '<div style="font-family:Impact,\'Arial Black\',Arial,sans-serif;font-size:30px;line-height:1.05;text-transform:uppercase;margin:0 0 18px">' + esc_(title) + '</div>') +
-    inner + '</td></tr>' +
+    refLinks_(inner) + '</td></tr>' +
     '<tr><td align="center" style="padding:26px 10px 6px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#F2F2F2">' + social + '</td></tr>' +
     '<tr><td align="center" style="padding:2px 10px 6px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#F2F2F2">' + (nl ? 'Boekingen en vragen: ' : 'Bookings and questions: ') + '<a href="mailto:' + CFG.CONTACT + '" style="color:#00E5FF;text-decoration:none">' + CFG.CONTACT + '</a></td></tr>' +
     '<tr><td align="center" style="padding:8px 10px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#9A9A9A">' + foot +
-    '<br><a href="' + CFG.SITE + '" style="color:#9A9A9A">sticktotheplan.band</a></td></tr>' +
+    '<br><a href="' + ref_(CFG.SITE + '/') + '" style="color:#9A9A9A">sticktotheplan.band</a></td></tr>' +
     '</table></td></tr></table></body></html>';
 }
