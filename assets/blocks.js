@@ -110,17 +110,23 @@
       return '<section class="' + cls(b) + ' gigs" id="' + id + '">' + head(b, lang) + (hint ? '<p class="hint">' + esc(hint) + '</p>' : '') + '<div class="cards">' + cards + '</div></section>';
     },
     merch: function (b, lang, id) {
-      var items = (b.items || []).map(function (x) {
-        var u = safeUrl(x.url), im = img(x.image);
-        var inner = (im ? '<img src="' + esc(im) + '" alt="' + esc(x.name) + '" loading="lazy">' : '<div class="nocover"></div>') +
-          '<span>' + esc(x.name) + '<small>' + esc(x.price) + '</small></span>';
-        return u ? '<a class="cover" href="' + esc(u) + '">' + inner + '</a>' : '<div class="cover">' + inner + '</div>';
+      window.STTP_MERCH = b;
+      var SOLD = { en: 'Sold out', nl: 'Uitverkocht' }, CART = { en: 'View cart', nl: 'Bekijk winkelwagen' };
+      var items = (b.items || []).filter(function (x) { return x.show !== false && x.id; }).map(function (x) {
+        var im = img((x.images || [])[0]);
+        var price = parseFloat(String(x.price || '').replace(',', '.'));
+        var st = x.stock === '' || x.stock == null ? 99 : parseInt(x.stock, 10) || 0;
+        return '<button type="button" class="cover merch-item" data-product="' + esc(x.id) + '">' +
+          (im ? '<img src="' + esc(im) + '" alt="' + esc(x.name) + '" width="800" height="800" loading="lazy">' : '<div class="nocover"></div>') +
+          (st <= 0 ? '<em class="badge">' + SOLD[lang] + '</em>' : '') +
+          '<span>' + esc(x.name) + '<small>' + (isNaN(price) ? '' : '€ ' + price.toFixed(2).replace('.', ',')) + '</small></span></button>';
       }).join('');
       var shop = safeUrl(b.shop_url);
       return '<section class="' + cls(b) + ' merch" id="' + id + '">' + head(b, lang) +
         (t(b, 'text', lang) ? '<p class="lead">' + para(t(b, 'text', lang)) + '</p>' : '') +
         (items ? '<div class="covers">' + items + '</div>' : '') +
-        (shop ? '<p><a class="btn btn-k" href="' + esc(shop) + '">' + esc(t(b, 'shop', lang)) + '</a></p>' : '') + '</section>';
+        '<p class="merch-actions"><button type="button" class="btn btn-k" data-open-cart>' + CART[lang] + '</button>' +
+        (shop ? ' <a class="btn btn-k" href="' + esc(shop) + '">' + esc(t(b, 'shop', lang)) + '</a>' : '') + '</p></section>';
     },
     text: function (b, lang, id) {
       var im = img(b.image), u = safeUrl(b.button_url);
@@ -203,6 +209,7 @@
 
   function render(lang) {
     if (!data) return;
+    window.STTP_MERCH = null;
     var main = document.getElementById('blocks');
     var menu = document.getElementById('menu');
     var used = {};

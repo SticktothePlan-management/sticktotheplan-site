@@ -290,12 +290,164 @@
       "shadow": "cyan",
       "title_en": "Wear the *plan*",
       "title_nl": "Draag het *plan*",
-      "text_en": "Shirts, stickers and more. Coming soon.",
-      "text_nl": "Shirts, stickers en meer. Binnenkort.",
+      "text_en": "Shirts, buttons, stickers, caps, socks and vinyl. Order here, pick up at a show or have it sent.",
+      "text_nl": "Shirts, buttons, stickers, petten, sokken en vinyl. Bestel hier, haal het op bij een optreden of laat het opsturen.",
       "shop_url": "",
       "shop_en": "To the shop",
       "shop_nl": "Naar de shop",
-      "items": []
+      "items": [
+        {
+          "id": "tshirt-zwart",
+          "name": "T-shirt · zwart",
+          "price": "25,00",
+          "stock": 20,
+          "images": [
+            "assets/img/merch/tshirt-zwart-1.webp",
+            "assets/img/merch/tshirt-zwart-2.webp"
+          ],
+          "description_en": "Black tee with the white Stick to the Plan logo on the front and 'Den Haag · Est. 2024' in yellow on the back. 100% organic cotton, regular fit.",
+          "description_nl": "Zwart shirt met het witte Stick to the Plan-logo op de voorkant en 'Den Haag · Est. 2024' in geel op de rug. 100% biologisch katoen, normale pasvorm.",
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ],
+          "letterbox": false,
+          "video": "",
+          "show": true
+        },
+        {
+          "id": "tshirt-geel",
+          "name": "T-shirt · geel",
+          "price": "25,00",
+          "stock": 10,
+          "images": [
+            "assets/img/merch/tshirt-geel-1.webp"
+          ],
+          "description_en": "Yellow tee with the black logo. Loud on stage, louder in the pit.",
+          "description_nl": "Geel shirt met zwart logo. Luid op het podium, nog luider in de pit.",
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ],
+          "letterbox": false,
+          "video": "",
+          "show": true
+        },
+        {
+          "id": "lp",
+          "name": "LP · Singles 2025–2026",
+          "price": "25,00",
+          "stock": 30,
+          "images": [
+            "assets/img/merch/lp-1.webp",
+            "assets/img/merch/lp-2.webp"
+          ],
+          "description_en": "All six singles on 12-inch vinyl, from Rise Up to Take You Home. Includes download code.",
+          "description_nl": "Alle zes singles op 12-inch vinyl, van Rise Up tot Take You Home. Met downloadcode.",
+          "sizes": [],
+          "letterbox": false,
+          "video": "Qd--g-YI9hs",
+          "show": true
+        },
+        {
+          "id": "pet",
+          "name": "Pet",
+          "price": "20,00",
+          "stock": 15,
+          "images": [
+            "assets/img/merch/pet-1.webp"
+          ],
+          "description_en": "Black cap with yellow embroidered logo. One size, adjustable.",
+          "description_nl": "Zwarte pet met geel geborduurd logo. One size, verstelbaar.",
+          "sizes": [],
+          "letterbox": false,
+          "video": "",
+          "show": true
+        },
+        {
+          "id": "sokken",
+          "name": "Sokken",
+          "price": "12,00",
+          "stock": 20,
+          "images": [
+            "assets/img/merch/sokken-1.webp"
+          ],
+          "description_en": "Yellow socks with black stripes and logo. For the long nights.",
+          "description_nl": "Gele sokken met zwarte strepen en logo. Voor de lange avonden.",
+          "sizes": [
+            "36–40",
+            "41–46"
+          ],
+          "letterbox": true,
+          "video": "",
+          "show": true
+        },
+        {
+          "id": "buttons",
+          "name": "Buttonset (3 stuks)",
+          "price": "5,00",
+          "stock": 50,
+          "images": [
+            "assets/img/merch/buttons-1.webp"
+          ],
+          "description_en": "Three 38 mm buttons in yellow, cyan and blue.",
+          "description_nl": "Drie buttons van 38 mm in geel, cyaan en blauw.",
+          "sizes": [],
+          "letterbox": true,
+          "video": "",
+          "show": true
+        },
+        {
+          "id": "stickers",
+          "name": "Stickerpack (3 stuks)",
+          "price": "4,00",
+          "stock": 50,
+          "images": [
+            "assets/img/merch/stickers-1.webp"
+          ],
+          "description_en": "Three weatherproof stickers for your guitar case, laptop or lamppost.",
+          "description_nl": "Drie weerbestendige stickers voor je gitaarkoffer, laptop of lantaarnpaal.",
+          "sizes": [],
+          "letterbox": true,
+          "video": "",
+          "show": true
+        }
+      ],
+      "shipping": [
+        {
+          "label_en": "Pick up at a show or in The Hague",
+          "label_nl": "Ophalen bij een optreden of in Den Haag",
+          "cost": "0",
+          "address": false,
+          "letterbox_only": false
+        },
+        {
+          "label_en": "Letterbox post (NL)",
+          "label_nl": "Brievenbuspost (NL)",
+          "cost": "4,50",
+          "address": true,
+          "letterbox_only": true
+        },
+        {
+          "label_en": "Parcel (NL)",
+          "label_nl": "Pakket (NL)",
+          "cost": "7,95",
+          "address": true,
+          "letterbox_only": false
+        }
+      ],
+      "payment_url": "",
+      "payment_label_en": "Pay with ING payment request",
+      "payment_label_nl": "Betalen via ING-betaalverzoek",
+      "order_email": "sticktotheplan.management@gmail.com",
+      "order_note_en": "We ship once your payment is in, usually within a week.",
+      "order_note_nl": "We versturen zodra je betaling binnen is, meestal binnen een week."
     },
     {
       "type": "contact",

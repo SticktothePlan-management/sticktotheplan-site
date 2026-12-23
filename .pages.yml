@@ -481,7 +481,7 @@ content:
           type: image
           list: true
     - name: merch
-      label: Merch
+      label: Merch (winkel)
       fields:
       - name: show
         label: Zichtbaar op de site
@@ -516,8 +516,14 @@ content:
         type: select
         options: *id010
         default: yellow
-      - *id011
-      - *id012
+      - name: title_en
+        label: Kop (EN)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: title_nl
+        label: Kop (NL)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
       - name: text_en
         label: Tekst (EN)
         type: text
@@ -529,26 +535,97 @@ content:
         type: object
         list: true
         fields:
+        - name: show
+          label: Tonen
+          type: boolean
+          default: true
+        - name: id
+          label: Code
+          type: string
+          description: Kort, uniek, zonder spaties (bv. tshirt-zwart). Niet meer wijzigen als er al bestellingen in winkelwagens zitten.
+          required: true
         - name: name
           label: Naam
           type: string
         - name: price
-          label: Prijs
+          label: Prijs in euro
           type: string
-        - name: image
-          label: Foto
+          description: Bijvoorbeeld 25,00
+        - name: stock
+          label: Voorraad
+          type: number
+          description: 0 = uitverkocht. Pas na elke verkoop zelf aan.
+        - name: images
+          label: Foto's (de eerste is de hoofdfoto)
           type: image
-        - name: url
-          label: Link naar artikel
+          list: true
+        - name: description_en
+          label: Omschrijving (EN)
+          type: text
+        - name: description_nl
+          label: Omschrijving (NL)
+          type: text
+        - name: sizes
+          label: Maten (leeg laten als er geen maten zijn)
           type: string
+          list: true
+        - name: letterbox
+          label: Past door de brievenbus
+          type: boolean
+          default: false
+        - name: video
+          label: YouTube-video (optioneel)
+          type: string
+      - name: shipping
+        label: Verzendwijzen
+        type: object
+        list: true
+        fields:
+        - name: label_en
+          label: Naam (EN)
+          type: string
+        - name: label_nl
+          label: Naam (NL)
+          type: string
+        - name: cost
+          label: Kosten in euro
+          type: string
+          description: 0 = gratis
+        - name: address
+          label: Adres nodig
+          type: boolean
+          default: true
+        - name: letterbox_only
+          label: Alleen als alles door de brievenbus past
+          type: boolean
+          default: false
+      - name: payment_url
+        label: Betaallink (ING-betaalverzoek of Tikkie, open bedrag)
+        type: string
+        description: Begint met https://
+      - name: payment_label_en
+        label: Tekst op de betaalknop (EN)
+        type: string
+      - name: payment_label_nl
+        label: Tekst op de betaalknop (NL)
+        type: string
+      - name: order_email
+        label: Bestellingen naar dit e-mailadres
+        type: string
+      - name: order_note_en
+        label: Tekst na bestellen (bv. levertijd) (EN)
+        type: text
+      - name: order_note_nl
+        label: Tekst na bestellen (bv. levertijd) (NL)
+        type: text
       - name: shop_url
-        label: Link naar de shop (bv. Bandcamp)
+        label: Link naar Bandcamp (optioneel)
         type: string
       - name: shop_en
-        label: Knoptekst shop (EN)
+        label: Knoptekst Bandcamp (EN)
         type: string
       - name: shop_nl
-        label: Knoptekst shop (NL)
+        label: Knoptekst Bandcamp (NL)
         type: string
     - name: contact
       label: Contact
