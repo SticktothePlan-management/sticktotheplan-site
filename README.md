@@ -131,4 +131,5 @@ Inschrijven, uitschrijven, versturen en het archief lopen via een Google Apps Sc
 - `assets/text.js` — vaste teksten (menu, voettekst, EPK-kop) in EN/NL.
 - `assets/site.css` — opmaak; kleuren: geel `#FFE600`, cyaan `#00E5FF`, blauw `#2D6BFF`, inkt `#0A0A0A`.
 - Lettertypes Anton en Inter staan lokaal (geen Google Fonts). Bandsintown laadt zijn eigen widget-script.
+- Bezoekersstatistieken: Cloudflare Web Analytics (zonder cookies), script onderaan elke pagina. Cijfers bekijken: dash.cloudflare.com met het bandaccount → Web Analytics. Tip: geef links een kenmerk mee (`?ref=insta`, `?ref=nieuwsbrief`, `?ref=booking`) om per kanaal te zien wat het oplevert.
 - Hosting: GitHub Pages vanaf `main`, eigen domein via `CNAME`; DNS bij Zonnet.
