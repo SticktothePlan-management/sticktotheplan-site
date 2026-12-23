@@ -438,7 +438,7 @@
       "type": "merch"
     },
     {
-      "show": false,
+      "show": true,
       "id": "newsletter",
       "in_menu": false,
       "menu_en": "Newsletter",
@@ -446,8 +446,8 @@
       "highlight": false,
       "color": "cyan",
       "shadow": "yellow",
-      "title_en": "Stay in *the loop*",
-      "title_nl": "Blijf op *de hoogte*",
+      "title_en": "*Stick* with us",
+      "title_nl": "Blijf bij ons *plakken*",
       "text_en": "New songs, shows and merch drops straight to your inbox. A few times a year, no spam.",
       "text_nl": "Nieuwe nummers, shows en merch direct in je inbox. Een paar keer per jaar, geen spam.",
       "button_en": "Sign me up",
