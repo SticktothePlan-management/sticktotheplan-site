@@ -55,4 +55,4 @@ Gmail heeft een daglimiet voor mail vanuit een script (bij een gewoon Gmail-acco
 
 ## D. Later iets aanpassen
 
-Na een wijziging in de code: **Implementeren → Implementaties beheren → potlood → Versie: Nieuwe versie → Implementeren**. De web-app-URL blijft gelijk.
+Na een wijziging in de code: **Implementeren → Implementaties beheren → potlood → Versie: Nieuwe versie → Implementeren**. De web-app-URL blijft gelijk. Welke code erin staat zie je bovenaan Code.gs (CODEVERSIE) en in de melding na een testmail; de versieteller van Implementeren loopt los daarvan.

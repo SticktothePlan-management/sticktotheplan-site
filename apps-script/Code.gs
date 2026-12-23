@@ -1,5 +1,11 @@
 /**
  * Stick to the Plan — nieuwsbrief
+ * CODEVERSIE: 7 (23-12-2026)
+ *   v7: versienummer zichtbaar (bovenaan en in de testmelding)
+ *   v6: foto's als inline bijlage in de mail, Drive-link voor het archief
+ *   v5: links naar de site krijgen ?ref=nieuwsbrief
+ *   v4: {{nummer}} en {{datum}}, contactregel in de voettekst
+ * Let op: de "versie" bij Implementeren in Apps Script is een eigen teller en loopt niet gelijk met dit nummer.
  * Hoort bij de Google Sheet "Nieuwsbrief STTP" in het bandaccount (Extensies → Apps Script).
  *
  * Doet:
@@ -12,6 +18,8 @@
  *
  * Menu in de Sheet: Nieuwsbrief → Opzetten / Testmail naar mezelf / Versturen naar alle leden.
  */
+
+const VERSIE = '7 (23-12-2026)';
 
 const CFG = {
   SITE: 'https://www.sticktotheplan.band',
@@ -189,7 +197,7 @@ function sendTest() {
   issue = applyVars_(issue, nextNr_());
   const me = Session.getEffectiveUser().getEmail();
   GmailApp.sendEmail(me, '[TEST] ' + personal_(issue.subject, CFG.TEST_NAME), personal_(issue.text, CFG.TEST_NAME), { htmlBody: wrap_(personal_(issue.subject, CFG.TEST_NAME), personal_(issue.html, CFG.TEST_NAME, true), '#', 'nl'), inlineImages: issue.images, name: CFG.NAME });
-  SpreadsheetApp.getUi().alert('Testmail verstuurd naar ' + me + '.\nZiet hij er goed uit? Kies dan "Versturen naar alle leden".');
+  SpreadsheetApp.getUi().alert('Testmail verstuurd naar ' + me + ' (codeversie ' + VERSIE + ').\nZiet hij er goed uit? Kies dan "Versturen naar alle leden".');
 }
 
 function sendAll() {
