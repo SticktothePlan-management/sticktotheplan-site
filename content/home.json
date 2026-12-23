@@ -1,12 +1,12 @@
 {
   "blocks": [
     {
-      "type": "hero",
       "show": true,
       "id": "top",
       "in_menu": true,
       "menu_en": "Start",
       "menu_nl": "Start",
+      "highlight": false,
       "tagline_en": "Pop punk rock from The Hague",
       "tagline_nl": "Poppunkrock uit Den Haag",
       "intro_en": "Fast songs with a message. Protest anthems, surf punk, heartbreak and existential doubt — played loud, sung louder.",
@@ -61,10 +61,10 @@
           "url": "https://on.soundcloud.com/rOHSRObpGeDCOyZh3i",
           "show": false
         }
-      ]
+      ],
+      "type": "hero"
     },
     {
-      "type": "shows",
       "show": true,
       "id": "shows",
       "in_menu": true,
@@ -81,18 +81,19 @@
       "page_url": "https://www.bandsintown.com/a/15632059-stick-to-the-plan",
       "button_en": "Follow us on Bandsintown",
       "button_nl": "Volg ons op Bandsintown",
-      "empty_en": "",
-      "empty_nl": "",
-      "past": false,
-      "limit": "10"
+      "empty_en": "Too bad, no shows. Just play us on Spotify!",
+      "empty_nl": "Helaas, geen shows. Draai ons op Spotify!",
+      "past": true,
+      "limit": "10",
+      "type": "shows"
     },
     {
-      "type": "quotes",
       "show": false,
       "id": "press",
       "in_menu": false,
       "menu_en": "Press",
       "menu_nl": "Pers",
+      "highlight": false,
       "color": "cyan",
       "shadow": "yellow",
       "title_en": "Word on the street",
@@ -118,15 +119,15 @@
         }
       ],
       "note_en": "Translated from Dutch.",
-      "note_nl": ""
+      "type": "quotes"
     },
     {
-      "type": "music",
       "show": true,
       "id": "music",
       "in_menu": true,
       "menu_en": "Music",
       "menu_nl": "Muziek",
+      "highlight": false,
       "color": "yellow",
       "shadow": "blue",
       "title_en": "Spin these",
@@ -168,15 +169,16 @@
           "cover": "assets/img/covers/like-shit.webp",
           "url": "https://open.spotify.com/track/6vFIenwOwh0TH0kTKQdW0R"
         }
-      ]
+      ],
+      "type": "music"
     },
     {
-      "type": "videos",
       "show": true,
       "id": "watch",
       "in_menu": true,
       "menu_en": "Watch",
       "menu_nl": "Kijken",
+      "highlight": false,
       "color": "dark",
       "shadow": "yellow",
       "title_en": "Caught *on camera*",
@@ -190,15 +192,16 @@
         }
       ],
       "note_en": "Videos only load from YouTube once you press play.",
-      "note_nl": "Video's laden pas van YouTube als je op play drukt."
+      "note_nl": "Video's laden pas van YouTube als je op play drukt.",
+      "type": "videos"
     },
     {
-      "type": "gigs",
       "show": true,
       "id": "gigs",
       "in_menu": true,
       "menu_en": "Gigs",
       "menu_nl": "Gigs",
+      "highlight": false,
       "color": "dark",
       "shadow": "cyan",
       "title_en": "Been there, played that",
@@ -210,15 +213,13 @@
           "date": "02.10.2026",
           "venue": "Podium Wateringen · WPC Nederland Drie",
           "place_en": "Wateringen",
-          "place_nl": "Wateringen",
-          "photos": []
+          "place_nl": "Wateringen"
         },
         {
           "date": "26.09.2026",
           "venue": "Fat Air",
           "place_en": "Scheveningen",
-          "place_nl": "Scheveningen",
-          "photos": []
+          "place_nl": "Scheveningen"
         },
         {
           "date": "11.09.2026",
@@ -248,22 +249,19 @@
           "date": "19.06.2026",
           "venue": "Mokum Amplified · Akhnaton",
           "place_en": "Amsterdam",
-          "place_nl": "Amsterdam",
-          "photos": []
+          "place_nl": "Amsterdam"
         },
         {
           "date": "05.06.2026",
           "venue": "O'Casey's Open Mic",
           "place_en": "The Hague",
-          "place_nl": "Den Haag",
-          "photos": []
+          "place_nl": "Den Haag"
         },
         {
           "date": "24.05.2026",
           "venue": "BandUP · Musicon",
           "place_en": "The Hague",
-          "place_nl": "Den Haag",
-          "photos": []
+          "place_nl": "Den Haag"
         },
         {
           "date": "01.02.2026",
@@ -277,26 +275,25 @@
             "assets/img/gigs/g4-4.webp"
           ]
         }
-      ]
+      ],
+      "type": "gigs"
     },
     {
-      "type": "merch",
       "show": false,
       "id": "merch",
       "in_menu": true,
       "menu_en": "Merch",
       "menu_nl": "Merch",
+      "highlight": false,
       "color": "yellow",
       "shadow": "cyan",
-      "title_en": "Wear the *plan*",
-      "title_nl": "Draag het *plan*",
+      "title_en": "Wear *the Plan*",
+      "title_nl": "Draag *het Plan*",
       "text_en": "Shirts, buttons, stickers, caps, socks and vinyl. Order here, pick up at a show or have it sent.",
       "text_nl": "Shirts, buttons, stickers, petten, sokken en vinyl. Bestel hier, haal het op bij een optreden of laat het opsturen.",
-      "shop_url": "",
-      "shop_en": "To the shop",
-      "shop_nl": "Naar de shop",
       "items": [
         {
+          "show": true,
           "id": "tshirt-zwart",
           "name": "T-shirt · zwart",
           "price": "25,00",
@@ -314,11 +311,10 @@
             "XL",
             "XXL"
           ],
-          "letterbox": false,
-          "video": "",
-          "show": true
+          "letterbox": false
         },
         {
+          "show": true,
           "id": "tshirt-geel",
           "name": "T-shirt · geel",
           "price": "25,00",
@@ -335,11 +331,10 @@
             "XL",
             "XXL"
           ],
-          "letterbox": false,
-          "video": "",
-          "show": true
+          "letterbox": false
         },
         {
+          "show": true,
           "id": "lp",
           "name": "LP · Singles 2025–2026",
           "price": "25,00",
@@ -350,12 +345,11 @@
           ],
           "description_en": "All six singles on 12-inch vinyl, from Rise Up to Take You Home. Includes download code.",
           "description_nl": "Alle zes singles op 12-inch vinyl, van Rise Up tot Take You Home. Met downloadcode.",
-          "sizes": [],
           "letterbox": false,
-          "video": "Qd--g-YI9hs",
-          "show": true
+          "video": "Qd--g-YI9hs"
         },
         {
+          "show": true,
           "id": "pet",
           "name": "Pet",
           "price": "20,00",
@@ -365,12 +359,10 @@
           ],
           "description_en": "Black cap with yellow embroidered logo. One size, adjustable.",
           "description_nl": "Zwarte pet met geel geborduurd logo. One size, verstelbaar.",
-          "sizes": [],
-          "letterbox": false,
-          "video": "",
-          "show": true
+          "letterbox": false
         },
         {
+          "show": true,
           "id": "sokken",
           "name": "Sokken",
           "price": "12,00",
@@ -384,11 +376,10 @@
             "36–40",
             "41–46"
           ],
-          "letterbox": true,
-          "video": "",
-          "show": true
+          "letterbox": true
         },
         {
+          "show": true,
           "id": "buttons",
           "name": "Buttonset (3 stuks)",
           "price": "5,00",
@@ -398,12 +389,10 @@
           ],
           "description_en": "Three 38 mm buttons in yellow, cyan and blue.",
           "description_nl": "Drie buttons van 38 mm in geel, cyaan en blauw.",
-          "sizes": [],
-          "letterbox": true,
-          "video": "",
-          "show": true
+          "letterbox": true
         },
         {
+          "show": true,
           "id": "stickers",
           "name": "Stickerpack (3 stuks)",
           "price": "4,00",
@@ -413,10 +402,7 @@
           ],
           "description_en": "Three weatherproof stickers for your guitar case, laptop or lamppost.",
           "description_nl": "Drie weerbestendige stickers voor je gitaarkoffer, laptop of lantaarnpaal.",
-          "sizes": [],
-          "letterbox": true,
-          "video": "",
-          "show": true
+          "letterbox": true
         }
       ],
       "shipping": [
@@ -442,12 +428,14 @@
           "letterbox_only": false
         }
       ],
-      "payment_url": "",
       "payment_label_en": "Pay with ING payment request",
       "payment_label_nl": "Betalen via ING-betaalverzoek",
       "order_email": "sticktotheplan.management@gmail.com",
       "order_note_en": "We ship once your payment is in, usually within a week.",
-      "order_note_nl": "We versturen zodra je betaling binnen is, meestal binnen een week."
+      "order_note_nl": "We versturen zodra je betaling binnen is, meestal binnen een week.",
+      "shop_en": "To the shop",
+      "shop_nl": "Naar de shop",
+      "type": "merch"
     },
     {
       "type": "newsletter",
@@ -499,13 +487,12 @@
       "endpoint": ""
     },
     {
-      "type": "contact",
       "show": true,
       "id": "contact",
       "in_menu": true,
-      "highlight": true,
       "menu_en": "Contact",
       "menu_nl": "Contact",
+      "highlight": true,
       "color": "blue",
       "shadow": "yellow",
       "title_en": "Stick us on your bill",
@@ -514,7 +501,8 @@
       "text_nl": "Shows, festivals, voorprogramma’s — neem contact op.",
       "email": "sticktotheplan.management@gmail.com",
       "button_en": "Email us →",
-      "button_nl": "Mail ons →"
+      "button_nl": "Mail ons →",
+      "type": "contact"
     }
   ]
 }
