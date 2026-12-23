@@ -81,7 +81,9 @@
       "page_url": "https://www.bandsintown.com/a/15632059-stick-to-the-plan",
       "button_en": "Follow us on Bandsintown",
       "button_nl": "Volg ons op Bandsintown",
-      "past": false,
+      "empty_en": "Too bad, no shows. Just play us on Spotify!",
+      "empty_nl": "Helaas, geen shows. Draai ons op Spotify!",
+      "past": true,
       "limit": "10",
       "type": "shows"
     },
