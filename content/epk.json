@@ -81,6 +81,40 @@
       "type": "about"
     },
     {
+      "show": true,
+      "id": "live",
+      "in_menu": false,
+      "highlight": false,
+      "color": "dark",
+      "shadow": "blue",
+      "title_en": "Watch us *live*",
+      "title_nl": "Zo klinken we *live*",
+      "items": [
+        {
+          "youtube": "https://youtube.com/shorts/sIR_aGlEeiQ",
+          "title": "Rise Up",
+          "caption_en": "Live at Gluren bij de Buren",
+          "caption_nl": "Live bij Gluren bij de Buren"
+        },
+        {
+          "youtube": "https://youtube.com/shorts/UlGEAkwRO_s",
+          "title": "Take You Home",
+          "caption_en": "Live at Gluren bij de Buren",
+          "caption_nl": "Live bij Gluren bij de Buren"
+        },
+        {
+          "youtube": "https://youtube.com/shorts/CRevXFDBnwc",
+          "title": "My Own Worst Enemy",
+          "caption_en": "Live at Gluren bij de Buren",
+          "caption_nl": "Live bij Gluren bij de Buren"
+        }
+      ],
+      "more_url": "https://www.youtube.com/@sticktotheplanband/playlists",
+      "more_en": "More live on YouTube",
+      "more_nl": "Meer live op YouTube",
+      "type": "videos"
+    },
+    {
       "show": false,
       "id": "press",
       "in_menu": false,

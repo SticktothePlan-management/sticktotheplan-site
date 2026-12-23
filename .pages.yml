@@ -399,6 +399,10 @@ content:
         - name: youtube
           label: YouTube-link of -code
           type: string
+        - name: vertical
+          label: Staande video (Short)
+          type: boolean
+          description: Shorts-links worden vanzelf staand getoond; zet dit aan voor andere staande video's.
         - name: title
           label: Titel
           type: string
@@ -1111,6 +1115,10 @@ content:
         - name: youtube
           label: YouTube-link of -code
           type: string
+        - name: vertical
+          label: Staande video (Short)
+          type: boolean
+          description: Shorts-links worden vanzelf staand getoond; zet dit aan voor andere staande video's.
         - name: title
           label: Titel
           type: string
@@ -1120,6 +1128,16 @@ content:
         - name: caption_nl
           label: Onderschrift (NL)
           type: string
+      - name: more_url
+        label: Knop 'meer video's' — link
+        type: string
+        description: Bv. de YouTube-afspeellijst. Leeg = geen knop.
+      - name: more_en
+        label: Knoptekst (EN)
+        type: string
+      - name: more_nl
+        label: Knoptekst (NL)
+        type: string
       - name: note_en
         label: Voetnoot (EN)
         type: string
