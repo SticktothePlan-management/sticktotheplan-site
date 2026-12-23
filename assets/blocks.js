@@ -83,20 +83,24 @@
       return '<section class="' + cls(b) + ' music" id="' + id + '">' + head(b, lang) + '<div class="covers">' + c + '</div></section>';
     },
     videos: function (b, lang, id) {
-      var v = (b.items || []).map(function (x) {
-        var yt = String(x.youtube || '').trim();
-        var tall = x.vertical === true || /shorts\//.test(yt);
+      // liggende video's bovenaan, staande (Shorts) in een rij eronder
+      var isTall = function (x) { return x.vertical === true || /shorts\//.test(String(x.youtube || '')); };
+      var one = function (x) {
+        var yt = String(x.youtube || '').trim(), tall = isTall(x);
         var m = yt.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); if (m) yt = m[1];
         if (!/^[\w-]{11}$/.test(yt)) return '';
         var cap = t(x, 'caption', lang);
         return '<div class="vid' + (tall ? ' tall' : '') + '"><div class="video" data-yt="' + yt + '" style="background-image:url(https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg)">' +
           '<button type="button" aria-label="' + esc(PLAY[lang] + ' ' + (x.title || 'video')) + '"><span class="play"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0A0A"/></svg></span></button></div>' +
           ((x.title || cap) ? '<p class="caption">' + (x.title ? '<strong>' + esc(x.title) + '</strong>' : '') + (x.title && cap ? ' — ' : '') + esc(cap) + '</p>' : '') + '</div>';
-      }).join('');
+      };
+      var items = b.items || [];
+      var wide = items.filter(function (x) { return !isTall(x); }), tall = items.filter(isTall);
+      var grid = '';
+      if (wide.length) grid += '<div class="videos' + (wide.length > 1 ? ' multi' : '') + '">' + wide.map(one).join('') + '</div>';
+      if (tall.length) grid += '<div class="videos tall' + (tall.length > 1 ? ' multi' : '') + (wide.length ? ' after' : '') + '">' + tall.map(one).join('') + '</div>';
       var note = t(b, 'note', lang), more = safeUrl(b.more_url), moreTxt = t(b, 'more', lang);
-      var allTall = (b.items || []).length > 0 && (b.items || []).every(function (x) { return x.vertical === true || /shorts\//.test(String(x.youtube || '')); });
-      return '<section class="' + cls(b) + ' watch" id="' + id + '">' + head(b, lang) +
-        '<div class="videos' + ((b.items || []).length > 1 ? ' multi' : '') + (allTall ? ' tall' : '') + '">' + v + '</div>' +
+      return '<section class="' + cls(b) + ' watch" id="' + id + '">' + head(b, lang) + grid +
         (more && moreTxt ? '<p class="more"><a class="btn btn-k" href="' + esc(more) + '" target="_blank" rel="noopener">' + esc(moreTxt) + '</a></p>' : '') +
         (note ? '<p class="note muted">' + esc(note) + '</p>' : '') + '</section>';
     },
