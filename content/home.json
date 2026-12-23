@@ -290,7 +290,7 @@
       "type": "gigs"
     },
     {
-      "show": true,
+      "show": false,
       "id": "merch",
       "in_menu": true,
       "menu_en": "Merch",
