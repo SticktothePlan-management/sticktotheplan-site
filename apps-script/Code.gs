@@ -188,7 +188,7 @@ function sendTest() {
   if (!issue) return;
   issue = applyVars_(issue, nextNr_());
   const me = Session.getEffectiveUser().getEmail();
-  GmailApp.sendEmail(me, '[TEST] ' + personal_(issue.subject, CFG.TEST_NAME), personal_(issue.text, CFG.TEST_NAME), { htmlBody: wrap_(personal_(issue.subject, CFG.TEST_NAME), personal_(issue.html, CFG.TEST_NAME, true), '#', 'nl'), name: CFG.NAME });
+  GmailApp.sendEmail(me, '[TEST] ' + personal_(issue.subject, CFG.TEST_NAME), personal_(issue.text, CFG.TEST_NAME), { htmlBody: wrap_(personal_(issue.subject, CFG.TEST_NAME), personal_(issue.html, CFG.TEST_NAME, true), '#', 'nl'), inlineImages: issue.images, name: CFG.NAME });
   SpreadsheetApp.getUi().alert('Testmail verstuurd naar ' + me + '.\nZiet hij er goed uit? Kies dan "Versturen naar alle leden".');
 }
 
@@ -211,7 +211,7 @@ function sendAll() {
   if (!entry) {
     const nr = av.reduce(function (m, r) { return Math.max(m, Number(r[0]) || 0); }, 0) + 1;
     const v1 = applyVars_(issue, nr);
-    const file = folder_().createFile('Nieuwsbrief ' + nr + ' - ' + v1.subject + '.html', wrap_(personal_(v1.subject, ''), personal_(v1.html, '', true), null, 'nl'), MimeType.HTML);
+    const file = folder_().createFile('Nieuwsbrief ' + nr + ' - ' + v1.subject + '.html', wrap_(personal_(v1.subject, ''), personal_(v1.web, '', true), null, 'nl'), MimeType.HTML);
     arch.appendRow([nr, new Date(), personal_(v1.subject, ''), file.getId(), 0, 'bezig']);
     entry = { r: arch.getLastRow(), v: [nr, new Date(), personal_(v1.subject, ''), file.getId(), 0, 'bezig'] };
   }
@@ -226,7 +226,7 @@ function sendAll() {
     try {
       const subj = personal_(issue.subject, m.v[1]);
       GmailApp.sendEmail(m.v[0], subj, personal_(issue.text, m.v[1]) + '\n\n' + (nl ? 'Uitschrijven: ' : 'Unsubscribe: ') + unsubLink_(m.v[3]),
-        { htmlBody: wrap_(subj, personal_(issue.html, m.v[1], true), unsubLink_(m.v[3]), nl ? 'nl' : 'en'), name: CFG.NAME });
+        { htmlBody: wrap_(subj, personal_(issue.html, m.v[1], true), unsubLink_(m.v[3]), nl ? 'nl' : 'en'), inlineImages: issue.images, name: CFG.NAME });
       leden.getRange(m.r, 10).setValue(nr);
       sent++;
     } catch (e) { console.warn(m.v[0] + ': ' + e); }
@@ -245,19 +245,44 @@ function buildFromDraft_() {
   const msg = drafts[0].getMessage();
   const subject = msg.getSubject().slice(CFG.TAG.length).trim() || 'Nieuwsbrief';
   let html = stripSignature_(msg.getBody());
-  // inline afbeeldingen naar Drive (openbaar leesbaar), zodat ze in elke mail en in het archief werken
-  const inline = msg.getAttachments({ includeInlineImages: true, includeAttachments: false });
-  if (inline.length) {
-    const dir = folder_();
-    const cids = html.match(/src=["']cid:[^"']+["']/g) || [];
-    cids.forEach(function (c, i) {
-      const att = inline[i]; if (!att) return;
-      const f = dir.createFile(att.copyBlob().setName(Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'yyyyMMdd-HHmmss') + '-' + (att.getName() || 'beeld')));
-      f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-      html = html.replace(c, 'src="https://lh3.googleusercontent.com/d/' + f.getId() + '" style="max-width:100%;height:auto"');
-    });
-  }
-  return { subject: subject, html: html, text: stripSignatureText_(msg.getPlainBody()) };
+  // Afbeeldingen in het concept: in de mail zelf meesturen (cid), voor het archief op Drive zetten.
+  const img = images_(html, msg.getAttachments({ includeInlineImages: true, includeAttachments: false }));
+  return { subject: subject, html: img.mail, web: img.web, images: img.blobs, text: stripSignatureText_(msg.getPlainBody()) };
+}
+
+/**
+ * Zoekt <img>-tags uit het concept die niet naar een openbaar adres wijzen
+ * (cid:, data: of een Gmail-bijlage-adres) en koppelt ze op volgorde aan de inline bijlagen.
+ * mail: HTML met src="cid:sttpN" (meegestuurd als inlineImages, werkt in elke mailapp)
+ * web:  HTML met een openbare Drive-link (voor het archief op de site)
+ */
+function images_(html, inline) {
+  const blobs = {}; let n = 0, k = 0, mail = html, web = html;
+  const tags = html.match(/<img\b[^>]*>/gi) || [];
+  const dir = tags.length ? folder_() : null;
+  tags.forEach(function (tag) {
+    const m = tag.match(/\bsrc=(["'])([^"']*)\1/i); if (!m) return;
+    const src = m[2].replace(/&amp;/g, '&');
+    let blob = null;
+    if (/^data:image\//i.test(src)) {
+      const d = src.match(/^data:(image\/[\w.+-]+);base64,(.*)$/i);
+      if (d) blob = Utilities.newBlob(Utilities.base64Decode(d[2]), d[1], 'beeld');
+    } else if (/^cid:/i.test(src) || /mail\.google\.com|googleusercontent\.com\/mail|[?&]attid=/i.test(src)) {
+      const att = inline[k++]; if (att) blob = att.copyBlob();
+    } else return; // gewone openbare afbeelding: laten staan
+    n++;
+    if (!blob) return;
+    const key = 'sttp' + n;
+    const name = Utilities.formatDate(new Date(), 'Europe/Amsterdam', 'yyyyMMdd-HHmmss') + '-' + (blob.getName() || 'beeld');
+    const f = dir.createFile(blob.setName(name));
+    f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    blobs[key] = blob;
+    const clean = tag.replace(/\s(width|height|style)=(["'])[^"']*\2/gi, '').replace(/\s*\/?>$/, '');
+    const st = ' style="display:block;max-width:100%;height:auto;margin:12px 0"';
+    mail = mail.replace(tag, clean.replace(m[0], 'src="cid:' + key + '"') + st + '>');
+    web = web.replace(tag, clean.replace(m[0], 'src="https://drive.google.com/thumbnail?id=' + f.getId() + '&amp;sz=w1600"') + st + '>');
+  });
+  return { mail: mail, web: web, blobs: blobs };
 }
 
 /** Haalt de automatische Gmail-handtekening uit het concept (Gmail markeert die met gmail_signature). */
@@ -325,7 +350,7 @@ function nextNr_() {
   return av.reduce(function (m, r) { return Math.max(m, Number(r[0]) || 0); }, 0) + 1;
 }
 function applyVars_(issue, nr) {
-  return { subject: issueVars_(issue.subject, nr), html: issueVars_(issue.html, nr), text: issueVars_(issue.text, nr) };
+  return { subject: issueVars_(issue.subject, nr), html: issueVars_(issue.html, nr), web: issueVars_(issue.web || issue.html, nr), images: issue.images || {}, text: issueVars_(issue.text, nr) };
 }
 /** Zet ?ref=nieuwsbrief achter een link naar de eigen site (als die er nog niet staat). */
 function ref_(url) {
