@@ -438,7 +438,6 @@
       "type": "merch"
     },
     {
-      "type": "newsletter",
       "show": false,
       "id": "newsletter",
       "in_menu": false,
@@ -465,10 +464,10 @@
       "unsub_ok_nl": "Staat dit adres op de lijst, dan krijg je een mail met een uitschrijflink.",
       "error_en": "Something went wrong. Try again later or mail us.",
       "error_nl": "Er ging iets mis. Probeer het later nog eens of mail ons.",
-      "endpoint": ""
+      "endpoint": "https://script.google.com/macros/s/AKfycbwIKdsAh-_6V5HnUDwlfOPSwLW0caT8KMuBD_Lu684NpEIRT1-56eJUfEKib-m1srxs/exec",
+      "type": "newsletter"
     },
     {
-      "type": "newsarchive",
       "show": false,
       "id": "news",
       "in_menu": false,
@@ -484,7 +483,8 @@
       "empty_en": "No newsletters yet.",
       "empty_nl": "Nog geen nieuwsbrieven.",
       "limit": "12",
-      "endpoint": ""
+      "endpoint": "https://script.google.com/macros/s/AKfycbwIKdsAh-_6V5HnUDwlfOPSwLW0caT8KMuBD_Lu684NpEIRT1-56eJUfEKib-m1srxs/exec",
+      "type": "newsarchive"
     },
     {
       "show": true,
