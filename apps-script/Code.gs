@@ -6,6 +6,7 @@
  *  - aanmelden vanaf de site (met bevestigingsmail = dubbele opt-in) en afmelden;
  *  - leden bijhouden in tab "Leden", bevestigde leden in Google Contacten met label "Nieuwsbrief";
  *  - een Gmail-concept met "[Nieuwsbrief]" in het onderwerp in de huisstijl versturen, per lid apart;
+ *    {{naam}} in het concept wordt per lid de opgegeven voornaam (of CFG.FAN);
  *  - verstuurde nieuwsbrieven bewaren (tab "Archief" + map in Drive) en als lijst leveren aan de site.
  *
  * Menu in de Sheet: Nieuwsbrief → Opzetten / Testmail naar mezelf / Versturen naar alle leden.
@@ -18,6 +19,8 @@ const CFG = {
   LABEL: 'Nieuwsbrief',            // label in Google Contacten
   TAG: '[Nieuwsbrief]',            // begin van het onderwerp van het Gmail-concept
   FOLDER: 'Nieuwsbrief-archief',   // map in Drive voor archief en afbeeldingen
+  FAN: 'Stick to the Plan-fan',     // invulling van {{naam}} als iemand geen naam opgaf (en in het archief)
+  TEST_NAME: 'Michiel',             // invulling van {{naam}} in de testmail
   SOCIAL: [
     ['Spotify', 'https://open.spotify.com/artist/4fH2cRnUnoJHysLrXB2Mzv'],
     ['Instagram', 'https://www.instagram.com/sticktotheplan.band/'],
@@ -181,7 +184,7 @@ function sendTest() {
   const issue = buildFromDraft_();
   if (!issue) return;
   const me = Session.getEffectiveUser().getEmail();
-  GmailApp.sendEmail(me, '[TEST] ' + issue.subject, issue.text, { htmlBody: wrap_(issue.subject, issue.html, '#', 'nl'), name: CFG.NAME });
+  GmailApp.sendEmail(me, '[TEST] ' + personal_(issue.subject, CFG.TEST_NAME), personal_(issue.text, CFG.TEST_NAME), { htmlBody: wrap_(personal_(issue.subject, CFG.TEST_NAME), personal_(issue.html, CFG.TEST_NAME, true), '#', 'nl'), name: CFG.NAME });
   SpreadsheetApp.getUi().alert('Testmail verstuurd naar ' + me + '.\nZiet hij er goed uit? Kies dan "Versturen naar alle leden".');
 }
 
@@ -203,7 +206,7 @@ function sendAll() {
 
   if (!entry) {
     const nr = av.reduce(function (m, r) { return Math.max(m, Number(r[0]) || 0); }, 0) + 1;
-    const file = folder_().createFile('Nieuwsbrief ' + nr + ' - ' + issue.subject + '.html', wrap_(issue.subject, issue.html, null, 'nl', true), MimeType.HTML);
+    const file = folder_().createFile('Nieuwsbrief ' + nr + ' - ' + issue.subject + '.html', wrap_(personal_(issue.subject, ''), personal_(issue.html, '', true), null, 'nl'), MimeType.HTML);
     arch.appendRow([nr, new Date(), issue.subject, file.getId(), 0, 'bezig']);
     entry = { r: arch.getLastRow(), v: [nr, new Date(), issue.subject, file.getId(), 0, 'bezig'] };
   }
@@ -214,8 +217,9 @@ function sendAll() {
     const m = todo[i];
     const nl = m.v[7] !== 'en';
     try {
-      GmailApp.sendEmail(m.v[0], issue.subject, issue.text + '\n\n' + (nl ? 'Uitschrijven: ' : 'Unsubscribe: ') + unsubLink_(m.v[3]),
-        { htmlBody: wrap_(issue.subject, issue.html, unsubLink_(m.v[3]), nl ? 'nl' : 'en'), name: CFG.NAME });
+      const subj = personal_(issue.subject, m.v[1]);
+      GmailApp.sendEmail(m.v[0], subj, personal_(issue.text, m.v[1]) + '\n\n' + (nl ? 'Uitschrijven: ' : 'Unsubscribe: ') + unsubLink_(m.v[3]),
+        { htmlBody: wrap_(subj, personal_(issue.html, m.v[1], true), unsubLink_(m.v[3]), nl ? 'nl' : 'en'), name: CFG.NAME });
       leden.getRange(m.r, 10).setValue(nr);
       sent++;
     } catch (e) { console.warn(m.v[0] + ': ' + e); }
@@ -283,6 +287,10 @@ function findToken_(sh, token) {
   const v = sh.getRange(2, 1, sh.getLastRow() - 1, LEDEN.length).getValues();
   for (let i = 0; i < v.length; i++) if (v[i][3] === token) return { r: i + 2, v: v[i] };
   return null;
+}
+function personal_(str, name, isHtml) {
+  const n = String(name || '').trim() || CFG.FAN;
+  return String(str).replace(/\{\{\s*(naam|name)\s*\}\}/gi, isHtml ? esc_(n) : n);
 }
 function unsubLink_(token) { return ScriptApp.getService().getUrl() + '?action=unsubscribe&t=' + token; }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

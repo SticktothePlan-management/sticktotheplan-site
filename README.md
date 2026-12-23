@@ -110,7 +110,7 @@ Je ziet de site zoals bezoekers hem zien, plus alle verborgen blokken met een ro
 Inschrijven, uitschrijven, versturen en het archief lopen via een Google Apps Script in het bandaccount, vast aan de Sheet **Nieuwsbrief STTP**. De volledige installatie en het versturen staan in [`apps-script/HANDLEIDING.md`](apps-script/HANDLEIDING.md). Kort:
 
 - **Blokken:** *Nieuwsbrief (aanmelden)* en *Nieuwsbrief-archief*. Beide hebben het veld **Webapp-adres (Apps Script)** nodig (eindigt op `/exec`).
-- **Versturen:** Gmail-concept in het bandaccount met onderwerp `[Nieuwsbrief] …` → Sheet → menu **Nieuwsbrief** → *Testmail naar mezelf* → *Versturen naar alle leden*. De mail krijgt automatisch de huisstijl en een persoonlijke uitschrijflink; daarna staat hij in het archiefblok.
+- **Versturen:** Gmail-concept in het bandaccount met onderwerp `[Nieuwsbrief] …` (typ `{{naam}}` voor de voornaam van elk lid; zonder naam wordt het "Stick to the Plan-fan") → Sheet → menu **Nieuwsbrief** → *Testmail naar mezelf* → *Versturen naar alle leden*. De mail krijgt automatisch de huisstijl en een persoonlijke uitschrijflink; daarna staat hij in het archiefblok.
 - **Leden** staan in de Sheet (tab Leden) en, na bevestiging, in Google Contacten met label **Nieuwsbrief**.
 
 ## 6. Iets misgegaan?

@@ -35,7 +35,7 @@ Site (archiefblok) ◄─────┘
 
 1. Open **Gmail van het bandaccount** → **Opstellen**.
 2. Onderwerp: begin met **[Nieuwsbrief]**, bijvoorbeeld `[Nieuwsbrief] Releaseparty videoclip`. Alles na [Nieuwsbrief] wordt de titel.
-3. Schrijf je tekst. Vet, cursief, links en foto's (in de tekst geplakt) mogen. **Vul geen ontvangers in.** Sluit het venster: het concept wordt bewaard.
+3. Schrijf je tekst. Vet, cursief, links en foto's (in de tekst geplakt) mogen. Typ **{{naam}}** waar de voornaam moet komen, bijvoorbeeld `Hoi {{naam}},`. Elk lid krijgt zijn eigen voornaam; wie geen naam opgaf krijgt "Stick to the Plan-fan". In de testmail staat "Michiel", in het archief op de site "Stick to the Plan-fan". **Vul geen ontvangers in.** Sluit het venster: het concept wordt bewaard.
 4. Open de Sheet **Nieuwsbrief STTP** → **Nieuwsbrief → 2. Testmail naar mezelf**. Je krijgt de nieuwsbrief in de huisstijl: logo bovenaan, je tekst in een wit kader met gele schaduw, links naar socials en een uitschrijflink onderaan.
 5. Goed? **Nieuwsbrief → 3. Versturen naar alle leden**. Het script stuurt hem naar elk bevestigd lid apart, met een eigen uitschrijflink. Niemand ziet andermans adres.
 6. De nieuwsbrief verschijnt automatisch in het archiefblok op de site (zonder persoonlijke gegevens). Verwijder daarna het concept in Gmail.
