@@ -1027,6 +1027,127 @@ content:
       - name: note_nl
         label: Voetnoot (NL)
         type: string
+    - name: music
+      label: Muziek (hoezen)
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id009
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id010
+        default: yellow
+      - *id011
+      - *id012
+      - name: items
+        label: Releases
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Titel
+          type: string
+        - name: year
+          label: Jaar
+          type: string
+        - name: cover
+          label: Hoes
+          type: image
+        - name: url
+          label: Link (bv. Spotify)
+          type: string
+    - name: gigs
+      label: Gigs (met foto's)
+      fields:
+      - name: show
+        label: Zichtbaar op de site
+        type: boolean
+        default: true
+      - name: id
+        label: Anker
+        type: string
+        description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
+        required: true
+      - name: in_menu
+        label: In het menu
+        type: boolean
+        default: false
+      - name: menu_en
+        label: Menutekst (EN)
+        type: string
+      - name: menu_nl
+        label: Menutekst (NL)
+        type: string
+      - name: highlight
+        label: Menu-item geel laten oplichten
+        type: boolean
+        default: false
+      - name: color
+        label: Kleur blok
+        type: select
+        options: *id009
+        default: dark
+      - name: shadow
+        label: Kleur schaduwrand
+        type: select
+        options: *id010
+        default: yellow
+      - *id011
+      - *id012
+      - name: hint_en
+        label: Uitleg onder de kop (EN)
+        type: string
+      - name: hint_nl
+        label: Uitleg onder de kop (NL)
+        type: string
+      - name: items
+        label: Optredens
+        type: object
+        list: true
+        fields:
+        - name: date
+          label: Datum
+          type: string
+          description: Bijvoorbeeld 11.09.2026
+        - name: venue
+          label: Podium / naam
+          type: string
+        - name: place_en
+          label: Plaats (EN)
+          type: string
+        - name: place_nl
+          label: Plaats (NL)
+          type: string
+        - name: photos
+          label: Foto's (2–4 staand werkt het best)
+          type: image
+          list: true
     - name: rider
       label: Technische rider (inhoud staat onder Rider)
       fields:

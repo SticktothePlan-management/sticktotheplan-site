@@ -115,6 +115,163 @@
       "type": "videos"
     },
     {
+      "show": true,
+      "id": "music",
+      "in_menu": false,
+      "menu_en": "Music",
+      "menu_nl": "Muziek",
+      "highlight": false,
+      "color": "yellow",
+      "shadow": "blue",
+      "title_en": "Spin these",
+      "title_nl": "Zet ze maar op",
+      "items": [
+        {
+          "title": "Rise Up",
+          "year": "2025",
+          "cover": "assets/img/covers/rise-up.webp",
+          "url": "https://open.spotify.com/track/5Cp8l5tlM9LqHwFuwKH5oo"
+        },
+        {
+          "title": "Get Stoked",
+          "year": "2026",
+          "cover": "assets/img/covers/get-stoked.webp",
+          "url": "https://open.spotify.com/track/0ALaeDmSGlz8Zf45OnB9EO"
+        },
+        {
+          "title": "Crush",
+          "year": "2026",
+          "cover": "assets/img/covers/crush.webp",
+          "url": "https://open.spotify.com/track/52J27zNI16egu1SeHJh8lU"
+        },
+        {
+          "title": "The Paradox",
+          "year": "2026",
+          "cover": "assets/img/covers/the-paradox.webp",
+          "url": "https://open.spotify.com/track/7hDfcxLz9ZDXqsZMJSYfeg"
+        },
+        {
+          "title": "Take You Home",
+          "year": "2026",
+          "cover": "assets/img/covers/take-you-home.webp",
+          "url": "https://open.spotify.com/track/6rvQukrtUX0K5afL6iPjuV"
+        },
+        {
+          "title": "Like Shit",
+          "year": "2026",
+          "cover": "assets/img/covers/like-shit.webp",
+          "url": "https://open.spotify.com/track/6vFIenwOwh0TH0kTKQdW0R"
+        }
+      ],
+      "type": "music"
+    },
+    {
+      "show": true,
+      "id": "shows",
+      "in_menu": false,
+      "menu_en": "Shows",
+      "menu_nl": "Shows",
+      "highlight": false,
+      "color": "cyan",
+      "shadow": "blue",
+      "title_en": "Shows",
+      "title_nl": "Shows",
+      "text_en": "Upcoming and recent shows, straight from Bandsintown.",
+      "text_nl": "Komende en recente shows, rechtstreeks uit Bandsintown.",
+      "artist": "id_15632059",
+      "page_url": "https://www.bandsintown.com/a/15632059-stick-to-the-plan",
+      "button_en": "Follow us on Bandsintown",
+      "button_nl": "Volg ons op Bandsintown",
+      "empty_en": "No upcoming shows right now — your stage could be next.",
+      "empty_nl": "Nu even geen shows gepland — jouw podium kan de volgende zijn.",
+      "past": true,
+      "limit": "10",
+      "type": "shows"
+    },
+    {
+      "show": true,
+      "id": "gigs",
+      "in_menu": false,
+      "menu_en": "Gigs",
+      "menu_nl": "Gigs",
+      "highlight": false,
+      "color": "dark",
+      "shadow": "cyan",
+      "title_en": "Been there, played that",
+      "title_nl": "Daar stonden we al",
+      "hint_en": "Move your mouse across a photo, or tap it, to flip through the night.",
+      "hint_nl": "Beweeg je muis over een foto, of tik erop, om door de avond te bladeren.",
+      "items": [
+        {
+          "date": "02.10.2026",
+          "venue": "Podium Wateringen · WPC Nederland Drie",
+          "place_en": "Wateringen",
+          "place_nl": "Wateringen"
+        },
+        {
+          "date": "26.09.2026",
+          "venue": "Fat Air",
+          "place_en": "Scheveningen",
+          "place_nl": "Scheveningen"
+        },
+        {
+          "date": "11.09.2026",
+          "venue": "Club3voor12",
+          "place_en": "Paardcafé · The Hague",
+          "place_nl": "Paardcafé · Den Haag",
+          "photos": [
+            "assets/img/gigs/g1-1.webp",
+            "assets/img/gigs/g1-2.webp",
+            "assets/img/gigs/g1-3.webp",
+            "assets/img/gigs/g1-4.webp"
+          ]
+        },
+        {
+          "date": "04.07.2026",
+          "venue": "Poppodium Phoenix",
+          "place_en": "Breda",
+          "place_nl": "Breda",
+          "photos": [
+            "assets/img/gigs/g2-1.webp",
+            "assets/img/gigs/g2-2.webp",
+            "assets/img/gigs/g2-3.webp",
+            "assets/img/gigs/g2-4.webp"
+          ]
+        },
+        {
+          "date": "19.06.2026",
+          "venue": "Mokum Amplified · Akhnaton",
+          "place_en": "Amsterdam",
+          "place_nl": "Amsterdam"
+        },
+        {
+          "date": "05.06.2026",
+          "venue": "O'Casey's Open Mic",
+          "place_en": "The Hague",
+          "place_nl": "Den Haag"
+        },
+        {
+          "date": "24.05.2026",
+          "venue": "BandUP · Musicon",
+          "place_en": "The Hague",
+          "place_nl": "Den Haag"
+        },
+        {
+          "date": "01.02.2026",
+          "venue": "Gluren bij de Buren",
+          "place_en": "Delft",
+          "place_nl": "Delft",
+          "photos": [
+            "assets/img/gigs/g4-1.webp",
+            "assets/img/gigs/g4-2.webp",
+            "assets/img/gigs/g4-3.webp",
+            "assets/img/gigs/g4-4.webp"
+          ]
+        }
+      ],
+      "type": "gigs"
+    },
+    {
       "show": false,
       "id": "press",
       "in_menu": false,
