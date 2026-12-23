@@ -93,36 +93,44 @@ content:
           label: Tonen
           type: boolean
           default: true
-    - name: text
-      label: Tekstblok
+    - &id013
+      name: shows
+      label: Shows (Bandsintown)
       fields:
-      - name: show
+      - &id001
+        name: show
         label: Zichtbaar op de site
         type: boolean
         default: true
-      - name: id
+      - &id002
+        name: id
         label: Anker
         type: string
         description: Kort woord zonder spaties, komt in de link (bv. www.sticktotheplan.band/#merch).
         required: true
-      - name: in_menu
+      - &id003
+        name: in_menu
         label: In het menu
         type: boolean
         default: false
-      - name: menu_en
+      - &id004
+        name: menu_en
         label: Menutekst (EN)
         type: string
-      - name: menu_nl
+      - &id005
+        name: menu_nl
         label: Menutekst (NL)
         type: string
-      - name: highlight
+      - &id006
+        name: highlight
         label: Menu-item geel laten oplichten
         type: boolean
         default: false
-      - name: color
+      - &id007
+        name: color
         label: Kleur blok
         type: select
-        options: &id001
+        options: &id009
           values:
           - value: dark
             label: Zwart
@@ -133,10 +141,11 @@ content:
           - value: blue
             label: Blauw
         default: dark
-      - name: shadow
+      - &id008
+        name: shadow
         label: Kleur schaduwrand
         type: select
-        options: &id002
+        options: &id010
           values:
           - value: yellow
             label: Geel
@@ -147,12 +156,65 @@ content:
           - value: none
             label: Geen
         default: yellow
-      - &id003
+      - name: title_en
+        label: Kop (EN)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: title_nl
+        label: Kop (NL)
+        type: string
+        description: Zet een deel tussen *sterretjes* voor de accentkleur.
+      - name: text_en
+        label: Tekst (EN)
+        type: text
+      - name: text_nl
+        label: Tekst (NL)
+        type: text
+      - name: artist
+        label: Bandsintown-artiest
+        type: string
+        description: Het ID uit jullie Bandsintown-link, in de vorm id_12345678 (veiliger dan de naam).
+        required: true
+      - name: page_url
+        label: Link naar jullie Bandsintown-pagina
+        type: string
+      - name: button_en
+        label: Knoptekst (EN)
+        type: string
+      - name: button_nl
+        label: Knoptekst (NL)
+        type: string
+      - name: empty_en
+        label: Tekst als er geen shows zijn (optioneel) (EN)
+        type: string
+      - name: empty_nl
+        label: Tekst als er geen shows zijn (optioneel) (NL)
+        type: string
+      - name: past
+        label: Ook afgelopen shows tonen
+        type: boolean
+        default: false
+      - name: limit
+        label: Maximaal aantal shows
+        type: string
+        default: '10'
+    - name: text
+      label: Tekstblok
+      fields:
+      - *id001
+      - *id002
+      - *id003
+      - *id004
+      - *id005
+      - *id006
+      - *id007
+      - *id008
+      - &id011
         name: title_en
         label: Kop (EN)
         type: string
         description: Zet een deel tussen *sterretjes* voor de accentkleur.
-      - &id004
+      - &id012
         name: title_nl
         label: Kop (NL)
         type: string
@@ -204,15 +266,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id001
+        options: *id009
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id002
+        options: *id010
         default: yellow
-      - *id003
-      - *id004
+      - *id011
+      - *id012
       - name: items
         label: Quotes
         type: object
@@ -265,15 +327,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id001
+        options: *id009
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id002
+        options: *id010
         default: yellow
-      - *id003
-      - *id004
+      - *id011
+      - *id012
       - name: items
         label: Releases
         type: object
@@ -320,15 +382,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id001
+        options: *id009
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id002
+        options: *id010
         default: yellow
-      - *id003
-      - *id004
+      - *id011
+      - *id012
       - name: items
         label: Video's
         type: object
@@ -381,15 +443,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id001
+        options: *id009
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id002
+        options: *id010
         default: yellow
-      - *id003
-      - *id004
+      - *id011
+      - *id012
       - name: hint_en
         label: Uitleg onder de kop (EN)
         type: string
@@ -447,15 +509,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id001
+        options: *id009
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id002
+        options: *id010
         default: yellow
-      - *id003
-      - *id004
+      - *id011
+      - *id012
       - name: text_en
         label: Tekst (EN)
         type: text
@@ -517,15 +579,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id001
+        options: *id009
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id002
+        options: *id010
         default: yellow
-      - *id003
-      - *id004
+      - *id011
+      - *id012
       - name: text_en
         label: Tekst (EN)
         type: string
@@ -555,12 +617,12 @@ content:
     - name: pagehead
       label: Paginakop
       fields:
-      - &id005
+      - &id014
         name: show
         label: Zichtbaar op de site
         type: boolean
         default: true
-      - &id006
+      - &id015
         name: id
         label: Anker
         type: string
@@ -586,34 +648,35 @@ content:
       - name: intro_nl
         label: Intro (NL)
         type: text
+    - *id013
     - name: about
       label: Bio met info-kaders en kolommen
       fields:
-      - *id005
-      - *id006
-      - &id009
+      - *id014
+      - *id015
+      - &id018
         name: in_menu
         label: In het menu
         type: boolean
         default: false
-      - &id010
+      - &id019
         name: menu_en
         label: Menutekst (EN)
         type: string
-      - &id011
+      - &id020
         name: menu_nl
         label: Menutekst (NL)
         type: string
-      - &id012
+      - &id021
         name: highlight
         label: Menu-item geel laten oplichten
         type: boolean
         default: false
-      - &id013
+      - &id022
         name: color
         label: Kleur blok
         type: select
-        options: &id007
+        options: &id016
           values:
           - value: dark
             label: Zwart
@@ -624,11 +687,11 @@ content:
           - value: blue
             label: Blauw
         default: dark
-      - &id014
+      - &id023
         name: shadow
         label: Kleur schaduwrand
         type: select
-        options: &id008
+        options: &id017
           values:
           - value: yellow
             label: Geel
@@ -735,19 +798,19 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id007
+        options: *id016
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id008
+        options: *id017
         default: yellow
-      - &id015
+      - &id024
         name: title_en
         label: Kop (EN)
         type: string
         description: Zet een deel tussen *sterretjes* voor de accentkleur.
-      - &id016
+      - &id025
         name: title_nl
         label: Kop (NL)
         type: string
@@ -778,27 +841,27 @@ content:
     - name: rider
       label: Technische rider (inhoud staat onder Rider)
       fields:
-      - *id005
-      - *id006
-      - *id009
-      - *id010
-      - *id011
-      - *id012
-      - *id013
       - *id014
+      - *id015
+      - *id018
+      - *id019
+      - *id020
+      - *id021
+      - *id022
+      - *id023
     - name: text
       label: Tekstblok
       fields:
-      - *id005
-      - *id006
-      - *id009
-      - *id010
-      - *id011
-      - *id012
-      - *id013
       - *id014
       - *id015
-      - *id016
+      - *id018
+      - *id019
+      - *id020
+      - *id021
+      - *id022
+      - *id023
+      - *id024
+      - *id025
       - name: body_en
         label: Tekst (EN)
         type: text
@@ -846,15 +909,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id007
+        options: *id016
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id008
+        options: *id017
         default: yellow
-      - *id015
-      - *id016
+      - *id024
+      - *id025
       - name: items
         label: Video's
         type: object
@@ -907,15 +970,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id007
+        options: *id016
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id008
+        options: *id017
         default: yellow
-      - *id015
-      - *id016
+      - *id024
+      - *id025
       - name: text_en
         label: Tekst (EN)
         type: string
@@ -1030,12 +1093,12 @@ content:
     - name: pagehead
       label: Paginakop
       fields:
-      - &id017
+      - &id026
         name: show
         label: Zichtbaar op de site
         type: boolean
         default: true
-      - &id018
+      - &id027
         name: id
         label: Anker
         type: string
@@ -1061,34 +1124,35 @@ content:
       - name: intro_nl
         label: Intro (NL)
         type: text
+    - *id013
     - name: rider
       label: Technische rider (inhoud staat onder Rider)
       fields:
-      - *id017
-      - *id018
-      - &id019
+      - *id026
+      - *id027
+      - &id028
         name: in_menu
         label: In het menu
         type: boolean
         default: false
-      - &id020
+      - &id029
         name: menu_en
         label: Menutekst (EN)
         type: string
-      - &id021
+      - &id030
         name: menu_nl
         label: Menutekst (NL)
         type: string
-      - &id022
+      - &id031
         name: highlight
         label: Menu-item geel laten oplichten
         type: boolean
         default: false
-      - &id023
+      - &id032
         name: color
         label: Kleur blok
         type: select
-        options: &id025
+        options: &id034
           values:
           - value: dark
             label: Zwart
@@ -1099,11 +1163,11 @@ content:
           - value: blue
             label: Blauw
         default: dark
-      - &id024
+      - &id033
         name: shadow
         label: Kleur schaduwrand
         type: select
-        options: &id026
+        options: &id035
           values:
           - value: yellow
             label: Geel
@@ -1117,20 +1181,20 @@ content:
     - name: text
       label: Tekstblok
       fields:
-      - *id017
-      - *id018
-      - *id019
-      - *id020
-      - *id021
-      - *id022
-      - *id023
-      - *id024
-      - &id027
+      - *id026
+      - *id027
+      - *id028
+      - *id029
+      - *id030
+      - *id031
+      - *id032
+      - *id033
+      - &id036
         name: title_en
         label: Kop (EN)
         type: string
         description: Zet een deel tussen *sterretjes* voor de accentkleur.
-      - &id028
+      - &id037
         name: title_nl
         label: Kop (NL)
         type: string
@@ -1182,15 +1246,15 @@ content:
       - name: color
         label: Kleur blok
         type: select
-        options: *id025
+        options: *id034
         default: dark
       - name: shadow
         label: Kleur schaduwrand
         type: select
-        options: *id026
+        options: *id035
         default: yellow
-      - *id027
-      - *id028
+      - *id036
+      - *id037
       - name: text_en
         label: Tekst (EN)
         type: string

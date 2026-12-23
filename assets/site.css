@@ -134,6 +134,9 @@ main{position:relative;z-index:1;padding:0 24px 40px}
 .car-btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 .car-prev{left:-14px}.car-next{right:-14px}
 .gigs .car-btn{top:calc(50% - 60px)}
+.shows .lead{margin:0 0 20px}
+.bit-wrap{min-height:60px}
+.shows .bit-widget{font-family:Inter,sans-serif}
 footer{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:24px;background:var(--ink);border:3px solid #1F1F1F;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#9A9A9A;font-size:14px}
 .bar{display:none}
 

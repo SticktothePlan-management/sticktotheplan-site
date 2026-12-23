@@ -166,6 +166,33 @@
         '<div class="side"><h3 class="sub">' + esc(t(r, 'inputs_title', lang)) + '</h3><div style="overflow-x:auto"><table><thead><tr><th>Ch</th><th>' + esc(t(r, 'col_source', lang)) + '</th><th>' + esc(t(r, 'col_conn', lang)) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<p class="notes">' + esc(t(r, 'notes', lang)) + '</p></div></div></section>';
     },
+    shows: function (b, lang, id) {
+      var artist = String(b.artist || '').trim();
+      var page = safeUrl(b.page_url);
+      var dark = (b.color || 'dark') === 'dark';
+      var widget = artist ? '<div class="bit-wrap"><a class="bit-widget-initializer"' +
+        ' data-artist-name="' + esc(artist) + '"' +
+        ' data-language="' + lang + '"' +
+        ' data-font="Inter"' +
+        ' data-text-color="' + (dark ? '#F2F2F2' : '#0A0A0A') + '"' +
+        ' data-link-color="' + (dark ? '#FFE600' : '#0A0A0A') + '"' +
+        ' data-link-text-color="' + (dark ? '#0A0A0A' : '#FFE600') + '"' +
+        ' data-separator-color="' + (dark ? 'rgba(242,242,242,0.25)' : 'rgba(10,10,10,0.25)') + '"' +
+        ' data-background-color="rgba(0,0,0,0)"' +
+        ' data-popup-background-color="#FFFFFF"' +
+        ' data-display-local-dates="false"' +
+        ' data-display-past-dates="' + (b.past ? 'true' : 'false') + '"' +
+        ' data-display-play-my-city="false"' +
+        ' data-display-limit="' + (parseInt(b.limit, 10) || 10) + '"' +
+        ' data-auto-style="false"' +
+        '></a></div>' : '';
+      var empty = t(b, 'empty', lang);
+      return '<section class="' + cls(b) + ' shows" id="' + id + '">' + head(b, lang) +
+        (t(b, 'text', lang) ? '<p class="lead">' + para(t(b, 'text', lang)) + '</p>' : '') +
+        widget + (empty ? '<p class="note muted bit-empty">' + esc(empty) + '</p>' : '') +
+        (page ? '<p><a class="btn btn-k" href="' + esc(page) + '">' + esc(t(b, 'button', lang) || 'Bandsintown') + '</a></p>' : '') +
+        '</section>';
+    },
     contact: function (b, lang, id) {
       var mail = String(b.email || '').trim();
       return '<section class="' + cls(b) + ' contact" id="' + id + '"><div>' + head(b, lang) +
@@ -191,6 +218,13 @@
     });
     main.innerHTML = html;
     if (menu) menu.innerHTML = nav;
+    if (main.querySelector('.bit-widget-initializer')) {
+      var old = document.getElementById('bit-js'); if (old) old.parentNode.removeChild(old);
+      var sc = document.createElement('script');
+      sc.id = 'bit-js'; sc.charset = 'utf-8'; sc.async = true;
+      sc.src = 'https://widgetv3.bandsintown.com/main.min.js';
+      document.body.appendChild(sc);
+    }
     document.dispatchEvent(new CustomEvent('sttp:rendered'));
   }
 
