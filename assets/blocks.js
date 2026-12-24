@@ -272,7 +272,26 @@
 
   window.STTP_render = render;
   function load(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  // Gedeelde blokken (content/shared.json): op elke pagina dezelfde inhoud; per pagina alleen zichtbaar/menu.
+  var PER_PAGE = ['show', 'in_menu', 'highlight', 'menu_en', 'menu_nl'];
+  function withShared(d) {
+    var refs = (d.blocks || []).some(function (b) { return (b.type || b._block) === 'shared'; });
+    if (!refs) return d;
+    return load(BASE + 'content/shared.json').then(function (s) {
+      var lib = {};
+      (s.blocks || []).forEach(function (b) { if (b && b.id) lib[b.id] = b; });
+      d.blocks = d.blocks.map(function (b) {
+        if ((b.type || b._block) !== 'shared') return b;
+        var src = lib[b.ref]; if (!src) return null;
+        var out = JSON.parse(JSON.stringify(src));
+        PER_PAGE.forEach(function (k) { if (b[k] !== undefined) out[k] = b[k]; });
+        return out;
+      }).filter(Boolean);
+      return d;
+    });
+  }
   load(SRC)
+    .then(withShared)
     .then(function (d) {
       var needs = (d.blocks || []).some(function (b) { return (b.type || b._block) === 'rider' && b.show !== false; });
       if (needs && !d.rider) return load(BASE + 'content/rider.json').then(function (r) { d.rider = r.rider; return d; });

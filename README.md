@@ -59,6 +59,13 @@ Een pagina bestaat uit **blokken** die over de achtergrondfoto schuiven. In het 
 | Contact | kop, tekst, e-mailadres en knoptekst |
 | Paginakop, Bio, Rider | alleen zinvol op de EPK en de riderpagina |
 
+### Gedeelde blokken (gigs, muziek, quotes)
+De blokken **Been there, played that** (gigs), **Spin these** (muziek) en **Word on the street** (quotes) staan maar één keer in het beheer: **Gedeelde blokken (startpagina + EPK)**. Pas je daar iets aan, zoals een gig, foto of single, dan is het op de startpagina én de EPK bijgewerkt.
+- Op de pagina zelf staat zo'n blok als **Gedeeld blok**. Daar kies je alleen per pagina: zichtbaar of niet, in het menu of niet en de menutekst.
+- Het **Anker** (`gigs`, `music`, `press`) in Gedeelde blokken niet wijzigen: daaraan herkent de pagina welk blok ze moet tonen.
+- Een gedeeld blok toevoegen aan een pagina: Blok toevoegen → Gedeeld blok → kies welk.
+- De rider deelt zijn inhoud al tussen EPK en riderpagina (Rider → Inhoud technische rider).
+
 ## 3. Veelvoorkomende klussen
 
 **Nieuw optreden met foto's**
